@@ -44,10 +44,10 @@ function coloursOf(screens) {
   const say = (c, where, n) => c.where.set(where, (c.where.get(where) ?? 0) + n);
   for (const { id, d } of screens) {
     const letters = d.texts.reduce((n, t) => n + t.chars, 0), k = 1 / screens.length;
-    { const c = of(d.page.ground); c.area += (d.page.bare ?? 0) * k; c.at.add(id); say(c, "page", d.page.bare ?? 0); }
+    /* a colour the page declares and other things hide all over is no ground one sees */ if (d.page.bare !== 0) { const c = of(d.page.ground); c.area += (d.page.bare ?? 0) * k; c.at.add(id); say(c, "page", d.page.bare ?? 0); }
     for (const s of d.surfaces) { if (s.on === "picture" && /rgba/.test(s.fill ?? "")) continue; // a veil over a picture
       if (s.fill) { const c = of(s.fill); c.area += s.share * k; c.at.add(id); say(c, `fill ${Object.keys(s.tags)[0]}${s.near[0] ? ` "${s.near[0].slice(0, 12)}"` : ""}`, s.share + 0.0001 * s.n); } if (s.line) for (const v of new Set(s.line.match(/#[0-9a-f]{6}|rgba?\([^)]*\)/g) ?? [])) { const c = of(v); c.lines += s.n; c.at.add(id); say(c, `line ${Object.keys(s.tags)[0]}`, 0.0002 * s.n); } }
-    for (const t of d.texts) for (const [ink, n] of Object.entries(t.inks)) { const [color] = ink.split(" on "); if (color === "null") continue; const c = of(color); c.letters += (n / letters) * k; c.at.add(id); say(c, `${t.size}/${t.weight} "${t.sample.slice(0, 10)}"`, (n / letters) * 0.3); }
+    for (const t of d.texts) for (const [ink, n] of Object.entries(t.inks)) { const [color] = ink.split(" on "); if (color === "null" || /gradient/.test(color)) continue; const c = of(color); c.letters += (n / letters) * k; c.at.add(id); say(c, `${t.size}/${t.weight} "${t.sample.slice(0, 10)}"`, (n / letters) * 0.3); }
   }
   return [...map.values()].map((c) => ({ ...c, score: c.area + c.letters * 0.8 + c.lines * 0.002, where: [...c.where].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([w]) => w), on: [...c.at] })).sort((a, b) => b.score - a.score);
 }

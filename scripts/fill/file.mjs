@@ -34,6 +34,12 @@ async function weighAll(home, list) {
 }
 
 /** What the page has to draw with, for a sheet: the icons the lists name, the site's own pictures, the company's logo files, and the file's steps as CSS. */
+/**
+ * A stack of the file as CSS for a sheet on this machine. Hangul of a face that is not here falls to the next one that has it, and
+ * a stack that is led by a face without serifs may end in "Georgia, serif", for the Latin of another step: that end is left out.
+ */
+const SERIF = /^(?:ui-)?serif$|^(?:Georgia|Times(?: New Roman)?|Palatino|Baskerville|Cambria)$|(?<!sans[- ]?)serif|myeongjo|myungjo|batang|明朝|garamond/i;
+export const sheetStack = (family) => { const faces = family.split(",").map((f) => f.trim().replace(/["']/g, "")).filter(Boolean), list = SERIF.test(faces[0] ?? "") ? faces : faces.filter((f) => !SERIF.test(f)); return `${list.map((f) => (GENERIC.test(f) ? f : `'${f}'`)).join(",")},Pretendard,sans-serif`; };
 const DATA = (name) => JSON.parse(readFileSync(join(WEB, "src/data", name), "utf8")), GENERIC = /^(?:sans-serif|serif|monospace|system-ui|-apple-system)$/;
 /** What the page puts into the drawing of one part, out of the words beside the file. */
 export const inPart = (look, title, words) => ({ ...look, part: title, slots: words?.slots, samples: words?.samples?.[title], ours: words?.ours?.[title] });
@@ -41,7 +47,7 @@ export async function drawnWith(id, file, words) {
   const icons = {}; for (const one of Object.values(words?.ours ?? {}).flatMap(Object.values)) for (const name of [one.icon ?? []].flat()) icons[name] ??= await lucide(name);
   for (const p of file.parts) for (const { mark } of marksOf(p.root)) { const name = mark?.icon ?? mark?.app; if (name) icons[name] ??= await lucide(name); }
   const logo = logoFiles(DATA("brand-logos.json").records.find((r) => r.id === id)?.variants, DATA("part-logos.json").files[id]);
-  const typography = Object.fromEntries(file.type.map((t) => [t.name, { fontSize: `${t.size}px`, fontWeight: t.weight, lineHeight: t.line === undefined ? undefined : `${t.line}px`, letterSpacing: `${t.track}px`, fontFamily: `${t.family.split(",").map((f) => f.trim().replace(/["']/g, "")).map((f) => (GENERIC.test(f) ? f : `'${f}'`)).join(",")},Pretendard,sans-serif` }]));
+  const typography = Object.fromEntries(file.type.map((t) => [t.name, { fontSize: `${t.size}px`, fontWeight: t.weight, lineHeight: t.line === undefined ? undefined : `${t.line}px`, letterSpacing: `${t.track}px`, fontFamily: sheetStack(t.family) }]));
   return { look: { brand: id, colors: Object.fromEntries(file.colors.map((c) => [c.name, c.value])), typography, face: "Pretendard, sans-serif", ko: true, logo }, kept: { icons, stock: DATA("stock.json").pictures } };
 }
 

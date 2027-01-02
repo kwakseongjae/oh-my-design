@@ -7,8 +7,8 @@ import { resolve } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { drawnWith, inPart, readFile_ } from "../../scripts/fill/file.mjs";
-import { elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES } from "../../scripts/fill/page-read.mjs";
-import { picture, pressFirst, reach, statesOf } from "../../scripts/fill/sweep.mjs";
+import { elementsOf, findNamed, findParts, mainControls, paintPage, staysInPlace, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
+import { coverAddresses, picture, pressFirst, reach, statesOf, withoutAddress } from "../../scripts/fill/sweep.mjs";
 import { launchBrowser } from "../scripts/lib/open-browser.mjs";
 import { drawing } from "../src/lib/parts/drawing.mjs";
 
@@ -50,6 +50,34 @@ describe("a page of a phone", () => {
       const fillsIn = (p: Any): string[] => p.all.map((e: Any) => (e.name === "button" ? e : e.kids.find((k: Any) => k.name === "button")).s("background-color")); for (const p of its) expect(new Set(fillsIn(p))).toEqual(new Set(["rgb(0, 0, 0)"])); for (const p of others) expect(new Set(fillsIn(p))).toEqual(new Set(["rgb(255, 255, 255)"]));
     });
   }, 60_000);
+  /** The elements of a page of our own, painted. */
+  const painted = async (on: Any) => { const size = { width: 390, height: 844, fold: 844 }, session = await on.context().newCDPSession(on), els = elementsOf(await session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true }), size) as Any[]; return { els, size, session, ...paintPage(els, size) }; };
+  it("finds a button whose face a ::before draws behind its words, with the words on the face, and reads how it goes down when pressed", async (ctx) => {
+    if (!browser) return ctx.skip(); const RULE = "<style>.b{display:block;position:relative;isolation:isolate;box-sizing:border-box;margin:20px;width:350px;height:50px;border:0;padding:0 16px 4px;background:none;color:#fff;font:700 15px/20px sans-serif}.b::before{content:'';position:absolute;inset:0 0 4px;z-index:-1;border-radius:12px;background:#58cc02;box-shadow:0 4px 0 #58a700}.b:active{transform:translateY(4px)}.b:active::before{box-shadow:none}.w{color:#1cb0f6}.w::before{background:#fff;box-shadow:0 4px 0 color(srgb 0.5 0.5 0.5)}</style>";
+    await phone(`${RULE}<button class="b">Start now</button><button class="b w">I have an account</button>`, async (on) => {
+      const { els, size, session } = await painted(on), [main, second] = els.filter((e) => e.name === "button"), face = main.kids.find((k: Any) => k.pseudo === "before"); expect(main.texts[0].z).toBeGreaterThan(face.z); expect(main.texts[0].on).toBe("#58cc02");
+      const parts = findParts(els, size).filter((p: Any) => p.kind === "button") as Any[]; expect(parts.map((p) => p.el)).toEqual([main, second]); expect(treeOf(second, second.vis)!.children![0]).toMatchObject({ fill: "#ffffff", shadow: "rgb(128, 128, 128) 0px 4px 0px 0px" });
+      const controls = mainControls(els, ["I have an account"]) as Any; expect(controls.button).toBe(main); expect(controls.more).toEqual([second]); expect(() => mainControls(els, ["Nobody says this"])).toThrow('no button of the page says "Nobody says this"');
+      const { button, more } = await statesOf(session, on, controls, true) as Any; for (const read of [button, ...more]) { expect(read.face).toBe("before"); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "itself", what: "transform", to: "matrix(1, 0, 0, 1, 0, 4)" })); expect(read.pressed).toContainEqual(expect.objectContaining({ on: "before", what: "box-shadow", to: "none" })); } expect(more[0].words).toBe("I have an account");
+    });
+  }, 60_000);
+  it("reads letters that a gradient is seen through, and draws them so", async (ctx) => {
+    if (!browser) return ctx.skip(); await phone('<button style="display:block;margin:20px;width:300px;height:46px;border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #000;color:#fff"><span style="background:linear-gradient(90deg, rgb(20, 212, 244), rgb(167, 15, 255));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Try it</span></button>', async (on) => {
+      const { els } = await painted(on), button = els.find((e) => e.name === "button"), [words] = treeOf(button, button.vis)!.children as Any[]; expect(words.text.color).toBe("linear-gradient(90deg, rgb(20, 212, 244), rgb(167, 15, 255))");
+    });
+    const html = drawing(["- part: 300px × 46px · content in the middle · row", '  - text "Try it": 15px/700 line 18px · linear-gradient(90deg, rgb(20, 212, 244), rgb(167, 15, 255))'].join("\n"), look, kept)!.html; await lay(html); const style = await page.evaluate(() => { const s = getComputedStyle(document.querySelector("span")!); return [s.backgroundClip, s.backgroundImage, s.color]; }); expect(style).toEqual(["text", "linear-gradient(90deg, rgb(20, 212, 244), rgb(167, 15, 255))", "rgba(0, 0, 0, 0)"]);
+  }, 60_000);
+  it("stands on the colour one sees: that of the body where it hides the root's, and words lie over what is set behind them, not over what is set before", async (ctx) => {
+    if (!browser) return ctx.skip(); const ground = async (html: string) => { let it_: Any; await phone(html, async (on) => { it_ = await painted(on); }); return it_; };
+    expect((await ground('<style>html{background:#f6f7f9}body{background:#fff;min-height:100vh}</style><p style="margin:40px">Words</p>')).ground).toBe("#ffffff"); const narrow = await ground('<style>html{background:#f6f7f9}body{background:#fff;width:200px;height:200px}</style><p style="margin:40px">Words</p>'); expect(narrow.ground).toBe("#f6f7f9"); expect(narrow.els.find((e: Any) => e.name === "p").on).toBe("#ffffff"); expect((await ground('<style>html{background:#f6f7f9}</style><p>Words</p>')).ground).toBe("#f6f7f9");
+    const { els } = await ground('<div id="a" style="position:relative;z-index:0;margin:40px;width:200px;height:40px;background:#eee">Words<i style="position:absolute;inset:0;z-index:-1;background:#123456"></i><u style="position:absolute;right:0;top:0;width:20px;height:40px;z-index:1;background:#fff"></u></div>'), a = els.find((e: Any) => e.attrs.id === "a"), z = (name: string) => els.find((e: Any) => e.name === name).z; expect(a.z).toBeLessThan(z("i")); expect(z("i")).toBeLessThan(a.texts[0].z); expect(a.texts[0].z).toBeLessThan(z("u"));
+  }, 60_000);
+  it("keeps no address of whoever looks at it, whole, in pieces, in a field or in a name", async (ctx) => {
+    for (const [said, kept] of [["203.0.113.7", "000.0.000.0"], ["from 203.0.113.7, 198.51.100.24.", "from 000.0.000.0, 000.00.000.00."], ["2001:db8::1", "0000:000::0"], ["v1.2.3", "v1.2.3"], ["2026.01.02 12:30:45", "2026.01.02 12:30:45"], ["a::before", "a::before"], ["1.2.3.4.5", "1.2.3.4.5"]]) expect(withoutAddress(said)).toBe(kept);
+    if (!browser) return ctx.skip(); await phone('<title>You are 203.0.113.7</title><p>Your address is 203.0.113.7</p><p><b>198.51.</b><span>100.24</span></p><input value="203.0.113.9" aria-label="from 203.0.113.9"><div id="h"></div><script>h.attachShadow({mode:"open"}).innerHTML="<p>203.0.113.5</p>"</script>', async (on) => {
+      await coverAddresses(on); const all: string = await on.evaluate(() => [document.title, document.body.innerText, document.querySelector("input")!.value, document.querySelector("input")!.getAttribute("aria-label"), document.querySelector("#h")!.shadowRoot!.textContent].join("|")); expect(all).not.toMatch(/203\.0|198\.51|113\.|100\.24/); expect(all).toContain("Your address is 000.0.000.0"); expect(all).toContain("000.00.000.00");
+    });
+  }, 30_000);
   it("and is not read when nothing opens", async (ctx) => { if (!browser) return ctx.skip(); await phone("<button>Open the sheet</button>", async (on) => { await expect(pressFirst(on, "Open the sheet", ["sheet"], 600)).rejects.toThrow("nothing of sheet"); await expect(pressFirst(on, "Another word", ["sheet"])).rejects.toThrow(); }); }, 30_000);
 });
 
@@ -61,6 +89,11 @@ describe("a drawing in a browser", () => {
   it("shows the site's own words whole in a row that is too narrow, and shortens the sample", async (ctx) => {
     if (!page) return ctx.skip(); await lay(drawing(["- part: 200px × 40px · gap 16px · row", '  - text "Featured": 14px/400 · #111111', '  - 2 × text "SaaS | AI": 14px/400 · #111111', "  - text (name of the thing): 14px/400 · #111111"].join("\n"), look, kept)!.html);
     const all = await texts(); expect(all.map((t) => [t.words, t.whole])).toEqual([["Featured", true], ["SaaS", true], ["AI", true], ["Name of the thing", false]]); all.slice(1).forEach((t, i) => expect(t.left).toBeGreaterThan(all[i].right));
+  });
+  it("stands a tick at the first line of words that turn over, and each line of a title laid in the middle in the middle", async (ctx) => {
+    if (!page) return ctx.skip(); const long = { item: [{ en: "An item whose words are far too many for a single line of this part", ko: "" }], title: [{ en: "New and short", ko: "" }] }, show = (lines: string[]) => lay(drawing(lines.join("\n"), { ...look, samples: long }, kept)!.html);
+    await show(["- part: 260px × 80px · gap 16px · row", "  - icon (check, light): 12px × 10px · #333333 · at the first line", "  - text (item): 15px/400 line 24px · #111111 · 2 lines"]); const [tick, words] = await page.evaluate(() => [document.querySelector("i")!, document.querySelector("span")!].map((e) => { const b = e.getBoundingClientRect(); return [b.top, b.height]; })); expect(words[1]).toBe(48); expect(tick[0] + tick[1] / 2).toBeCloseTo(words[0] + 12, 0);
+    await show(["- part: 390px × 200px", "  - box: full × 40px · fill #eeeeee", "  - text (title): 44px/700 line 48px · #111111 · 2 lines · laid over at bottom 20px middle"]); const lines = await page.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector("span")!); return [...r.getClientRects()].map((b) => (b.left + b.right) / 2); }); expect(lines.length).toBeGreaterThan(1); for (const middle of lines) expect(Math.abs(middle - 195)).toBeLessThan(8);
   });
   it("shows a centred name whole that is a hair wider than its column, in the middle", async (ctx) => {
     if (!page) return ctx.skip(); const at = async (w: number) => { await lay(drawing([`- part: ${w}px × 60px`, "  - text (name): 15px/500 line 15px · #111111 · centre"].join("\n"), look, kept)!.html); return (await texts())[0]; }, wide = await at(300), need = wide.right - wide.left; expect((wide.left + wide.right) / 2).toBeCloseTo(150, 0);

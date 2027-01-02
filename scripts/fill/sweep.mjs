@@ -6,7 +6,8 @@
  *
  * plan.json: { "id", "locale", "surfaces": [{ "id", "url", "viewport": "phone" | "desktop", "why" }] }. On a page where a company
  * documents its system also "kind": "design-system", "parts": the classes to cut out, and "press": the words on the button that
- * opens them, a dialog or a sheet; nothing is pressed anywhere else. For each screen it writes
+ * opens them, a dialog or a sheet; nothing is pressed anywhere else. "controls": the words of other buttons whose states are to be
+ * read beside those of the main one. For each screen it writes
  * <plan folder>/sweep/<screen>/: sweep.json (page-read.mjs), view.png (the window), page.png (the whole page, without what
  * stays in place) and parts/<n>.png, each cut from the same picture the data was read beside: the page stands still for both.
  * The same visit gives the screen archive its first screen: <plan folder>/screens/<width>/<screen>.png at twice the size, its
@@ -23,7 +24,7 @@ import { dirname, join, resolve } from "node:path";
 import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
-import { elementsOf, findFixed, findNamed, findParts, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, treeOf } from "./page-read.mjs";
+import { elementsOf, faceOf, findFixed, findNamed, findParts, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
@@ -47,10 +48,22 @@ export const sign = async (image, box, max, over = [], plate) => {
   const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, at = (x, y) => [0, 1, 2].map((i) => data[(y * w + x) * 3 + i]), on = (x, y, from) => onPlate(plate, [box[0] + (x + 0.5) / SCALE, box[1] + (y + 0.5) / SCALE], plate.line + from);
   const edge = []; if (plate) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (on(x, y, 1) && !on(x, y, 2.5)) edge.push(at(x, y));
   const around = edge.length ? mostSeen(edge) : await tones(image, [box[0] - 2, box[1] - 2, box[2] + 4, box[3] + 4], max), ground = [1, 3, 5].map((i) => parseInt(around.slice(i, i + 2), 16));
-  let x0 = w, y0 = h, x1 = -1, y1 = -1; const inks = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if ((edge.length && !on(x, y, 1)) || over.some((b) => x > (b[0] - box[0]) * SCALE - 6 && x < (b[0] + b[2] - box[0]) * SCALE + 6 && y > (b[1] - box[1]) * SCALE - 4 && y < (b[1] + b[3] - box[1]) * SCALE + 4)) continue; const c = at(x, y), d = Math.abs(c[0] - ground[0]) + Math.abs(c[1] - ground[1]) + Math.abs(c[2] - ground[2]); if (d < 60) continue; inks.push([d, c]); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const pale = []; let x0 = w, y0 = h, x1 = -1, y1 = -1; const inks = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if ((edge.length && !on(x, y, 1)) || over.some((b) => x > (b[0] - box[0]) * SCALE - 6 && x < (b[0] + b[2] - box[0]) * SCALE + 6 && y > (b[1] - box[1]) * SCALE - 4 && y < (b[1] + b[3] - box[1]) * SCALE + 4)) continue; const c = at(x, y), d = Math.abs(c[0] - ground[0]) + Math.abs(c[1] - ground[1]) + Math.abs(c[2] - ground[2]); if (!edge.length && d >= 9) pale.push([x, y, d < 60 ? c : null]); if (d < 60) continue; inks.push([d, c]); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (!inks.length) return null; const most = inks.reduce((n, [d]) => Math.max(n, d), 0);
-  return { ink: mostSeen(inks.filter(([d]) => d > most / 2).map(([, c]) => c)), shape: [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((n) => n / SCALE) };
+  const shape = [x0, y0, x1 - x0 + 1, y1 - y0 + 1], disc = paleDisc(pale, shape, [w, h]); return { ink: mostSeen(inks.filter(([d]) => d > most / 2).map(([, c]) => c)), shape: shape.map((n) => n / SCALE), ...(disc ? { disc: { ...disc, box: disc.box.map((n) => n / SCALE), radius: disc.radius / SCALE } } : {}) };
 };
+/**
+ * A pale disc or tile that is drawn into the picture of a sign, under its ink: its frame, its corner and its colour as it is seen,
+ * with every transparency in it. Null where nothing of one colour lies all around the ink, over most of the picture's own frame.
+ */
+function paleDisc(points, [sx, sy, sw, sh], frame) {
+  const under = points.filter(([, , c]) => c).map(([, , c]) => c); if (!under.length) return null; const xs = points.map(([x]) => x), ys = points.map(([, y]) => y), least = (v) => v.reduce((a, b) => Math.min(a, b)), most = (v) => v.reduce((a, b) => Math.max(a, b)), x = least(xs), y = least(ys), w = most(xs) - x + 1, h = most(ys) - y + 1, full = points.length / (w * h);
+  const fill = mostSeen(under), want = [1, 3, 5].map((i) => parseInt(fill.slice(i, i + 2), 16)), even = under.filter((c) => c.every((v, i) => Math.abs(v - want[i]) <= 3)).length / under.length, room = 2 * SCALE;
+  if (w < frame[0] * 0.6 || h < frame[1] * 0.6 || w < 16 * SCALE || h < 16 * SCALE || full < 0.74 || even < 0.8 || under.length < w * h * 0.35 || sx - x < room || sy - y < room || x + w - sx - sw < room || y + h - sy - sh < room) return null;
+  // Its edge fades out: one that ends with the frame has the size of the frame. What a round corner leaves out of each square of its size is the same share of it, whatever the size.
+  const whole = x <= SCALE && y <= SCALE && x + w >= frame[0] - SCALE && y + h >= frame[1] - SCALE, half = Math.min(...(whole ? frame : [w, h])) / 2, corner = Math.sqrt(((1 - full) * w * h) / (4 - Math.PI));
+  return { box: whole ? [0, 0, ...frame] : [x, y, w, h], fill, radius: corner > half * 0.92 ? half : corner < SCALE ? 0 : corner };
+}
 /** The colour that is seen most along the edge of a box; of a box larger than a part, `but` the part itself: at the edge of the window there is nothing beside it on that side. */
 export const tones = async (image, box, max, least = 0, but) => { const { data, info } = await cut(image, box, max).removeAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info, n = new Map(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x += y < 2 || y > h - 3 ? 1 : w - 1 || 1) { if (but && onPlate(but, [Math.max(0, box[0]) + (x + 0.5) / SCALE, Math.max(0, box[1]) + (y + 0.5) / SCALE])) continue; const k = (y * w + x) * 3, c = [0, 1, 2].map((i) => data[k + i]), key = c.map((v) => v >> 3).join(); const v = n.get(key) ?? n.set(key, { c, n: 0 }).get(key); v.n++; } const all = [...n.values()]; if (!all.length) return null; const { c, n: most } = all.sort((a, b) => b.n - a.n)[0]; if (all.reduce((sum, v) => sum + v.n, 0) * least > most) return null; return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join(""); };
 const tone = async (image, box, max) => { const { data } = await cut(image, box, max).removeAlpha().resize(1, 1, { fit: "fill" }).raw().toBuffer({ resolveWithObject: true }); return "#" + [...data.slice(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join(""); };
@@ -60,10 +73,10 @@ const tone = async (image, box, max) => { const { data } = await cut(image, box,
  * browser is told to treat it so, and a field is given the focus. What differs is read on the control, on its label, on its
  * ::before and ::after and on the four boxes around it. No hover from a phone page: it is made for touch.
  */
-export async function statesOf(session, page, { button, field }, phone) {
+export async function statesOf(session, page, { button, field, more = /** @type {any[]} */ ([]) }, phone) {
   await session.send("DOM.enable"); await session.send("CSS.enable"); await session.send("DOM.getDocument", { depth: 0 });
   const out = {}, KEYS = ["background-color", "background-image", "color", "border-top-color", "border-bottom-color", "border-top-width", "border-bottom-width", "box-shadow", "opacity", "transform", "outline-style", "outline-color", "outline-width", "outline-offset", "text-decoration-line", "filter"];
-  for (const [what, el] of [["button", button], ["field", field]]) {
+  for (const [what, el] of [["button", button], ["field", field], ...more.map((el) => ["more", el])]) {
     if (!el) continue;
     const { nodeIds: [nodeId] } = await session.send("DOM.pushNodesByBackendIdsToFrontend", { backendNodeIds: [el.node] }), { object } = await session.send("DOM.resolveNode", { backendNodeId: el.node });
     const look = async () => (await session.send("Runtime.callFunctionOn", { objectId: object.objectId, returnByValue: true, arguments: [{ value: KEYS }], functionDeclaration: `function (keys) {
@@ -76,7 +89,7 @@ export async function statesOf(session, page, { button, field }, phone) {
       await page.waitForTimeout(450); states[name] = seen(rest, await look());
       if (name === "focus" && what === "field") await session.send("Runtime.callFunctionOn", { objectId: object.objectId, functionDeclaration: "function () { this.blur(); }" }); else await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] }); await page.waitForTimeout(300);
     }
-    out[what] = { words: (saying(el) || el.attrs.placeholder || el.attrs["aria-label"] || "").slice(0, 30), w: el.b[2], h: el.b[3], nodes: lineage(el), ...states };
+    const face = faceOf(el), read = { words: (saying(el) || el.attrs.placeholder || el.attrs["aria-label"] || "").slice(0, 30), w: el.b[2], h: el.b[3], nodes: lineage(el), /* its fill is that of its ::before */ ...(face === el ? {} : { face: face.pseudo }), ...states }; if (what === "more") (out.more ??= []).push(read); else out[what] = read;
   }
   return out;
 }
@@ -108,11 +121,24 @@ export async function pressFirst(page, words, names, most = 8000) {
   for (let last = before, still = 0, passed = 0; still < 3; passed += 200) { if (passed > most) throw new Error(`"${words}" was pressed, and nothing of ${names.join(", ")} came to stand still`); await page.waitForTimeout(200); const now = await where(); still = now !== before && now === last ? still + 1 : 0; last = now; }
   if (page.url() !== url) throw new Error(`"${words}" leads to another page`);
 }
+const ADDRESS = /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?!\.?\d)|(?<![\w:])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}(?![\w:])/gi;
+/** Words with every network address in them written over: a page for developers shows its visitor the one they come from. As long as it was, so that nothing moves. A time of day is none. */
+export const withoutAddress = (words) => words.replace(ADDRESS, (at) => (at.includes(":") && !(at.split(":").length === 8 || (at.includes("::") && /[0-9a-f]{2}/i.test(at))) ? at : at.replace(/[0-9a-f]/gi, "0")));
+/** Writes over the addresses a page shows, in its words, also those put together from several pieces, in its fields and in what it says to a reader of screens. */
+export const coverAddresses = (page) => page.evaluate(`(() => { const ADDRESS = ${ADDRESS}, withoutAddress = ${withoutAddress};
+  (function all(root) {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = []; for (let n = walk.nextNode(); n; n = walk.nextNode()) if (!/^(?:SCRIPT|STYLE)$/.test(n.parentElement?.tagName)) nodes.push(n);
+    const over = (list) => { const was = list.map((n) => n.data).join(""), now = withoutAddress(was); if (now === was) return; let at = 0; for (const n of list) { const { length } = n.data, own = now.slice(at, at + length); at += length; if (own !== n.data) n.data = own; } };
+    for (const n of nodes) over([n]); for (const n of nodes) for (let e = n.parentElement, up = 0; e && up < 3 && e.textContent.length < 80; e = e.parentElement, up++) over(nodes.filter((o) => e.contains(o)));
+    for (const e of root.querySelectorAll("*")) { for (const k of ["aria-label", "alt", "title", "placeholder", "value", "data-omd-field"]) { const v = e.getAttribute(k); if (v && withoutAddress(v) !== v) e.setAttribute(k, withoutAddress(v)); } if (typeof e.value === "string" && /^(?:INPUT|TEXTAREA)$/.test(e.tagName) && withoutAddress(e.value) !== e.value) e.value = withoutAddress(e.value); if (e.shadowRoot) all(e.shadowRoot); }
+  })(document); if (withoutAddress(document.title) !== document.title) document.title = withoutAddress(document.title); })()`);
+/** What a snapshot of the page says, when an address still stands in it: then nothing of the page is kept. */
+const addressIn = ({ strings, documents: [{ layout, textBoxes: { layoutIndex } }] }) => [...new Set(layoutIndex)].some((at) => { const words = strings[layout.text[at]] ?? ""; return withoutAddress(words) !== words; });
 /** How far down one gets: where something on a phone page is wider than the window, the browser counts a taller window than it shows, and the last rows are never on a picture. */
 export const reach = (page, fold) => page.evaluate((fold) => document.documentElement.scrollHeight - Math.max(0, innerHeight - fold), fold);
 
 /** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. `press`: the button that opens them. */
-export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press }, out) {
+export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press, controls = [] }, out) {
   if (press && (kind !== "design-system" || !named?.length)) throw new Error("only on a page of kind design-system is a button pressed, and for the parts it names");
   const shut = await beforeOpening(url); if (shut) return { refused: shut.message };
   const phone = viewport === "phone", width = phone ? 390 : 1440, fold = phone ? 844 : 1000, started = Date.now();
@@ -124,6 +150,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     await page.waitForTimeout(900); if (press) { await pressFirst(page, press, named); await moveTo(page, 0); }
     const session = await context.newCDPSession(page);
     mkdirSync(join(out, "parts"), { recursive: true });
+    await coverAddresses(page);
     // A layout snapshot does not reach into a field: its words and their colour are written on it.
     await page.evaluate(() => { const pen = document.createElement("canvas").getContext("2d"); for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const s = getComputedStyle(e), p = e.value ? s : getComputedStyle(e, "::placeholder"); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color, align: s.textAlign, size: parseFloat(s.fontSize), w: pen.measureText(words).width })); } });
     // Where the visitor is said to be comes from this machine's line, not from the design: it is written over before anything is kept.
@@ -132,13 +159,13 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`));
 
     /* as a visitor meets it: with what stays in place */
-    await stand(page);
-    const window_ = { width, height: fold, fold }, met = elementsOf(await snapshot(session), window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
+    await stand(page); await coverAddresses(page);
+    const window_ = { width, height: fold, fold }, first = await snapshot(session); if (addressIn(first)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const met = elementsOf(first, window_), view = await picture(page, width, fold, fold); paintPage(met, window_);
     writeFileSync(join(out, "view.png"), view); const elements = await page.evaluate(elementsIn), shotAt = new Date().toISOString();
     /* the page itself: what stays in place would lie over it */
     await page.evaluate(() => { const set = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(k, v, "important"); }; (function hide(root) { for (const e of root.querySelectorAll("*")) { const at = getComputedStyle(e).position; if (at === "fixed") set(e, { visibility: "hidden", opacity: "0" }); else if (at === "sticky") set(e, { position: "relative", top: "auto", bottom: "auto", left: "auto", right: "auto" }); if (e.shadowRoot) hide(e.shadowRoot); } })(document); scrollTo({ top: 0, behavior: "instant" }); });
     const tall = await reach(page, fold), height = Math.min(tall, LONGEST); await page.waitForTimeout(150);
-    const size = { width, height, fold }, els = elementsOf(await snapshot(session), size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
+    const size = { width, height, fold }, second = await snapshot(session); if (addressIn(second)) throw new Error("the page shows a network address, maybe the visitor's, that could not be written over"); const els = elementsOf(second, size), whole = await picture(page, width, height, fold), painted = paintPage(els, size);
     writeFileSync(join(out, "page.png"), await sharp(whole).resize({ width }).png({ compressionLevel: 9 }).toBuffer());
 
     const parts = [];
@@ -146,12 +173,12 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
       const tree = treeOf(el, f, ["panel", "card", "tile", "hero"].includes(kind) ? els : null); if (!tree) continue;
       // The colour a photo gives at a glance; a sign keeps its own ink.
       const over = []; (function letters(n) { for (const r of n.text?.runs ?? []) over.push([r[0] + f[0], r[1] + f[1], r[2], r[3]]); n.children?.forEach(letters); })(tree);
-      const onPage = (plate) => plate && { ...plate, box: [plate.box[0] + f[0], plate.box[1] + f[1], plate.box[2], plate.box[3]] }, toned = async (node) => { if (node.at) { const b = node.at; delete node.at; if (node.picture === "icon" || (node.picture === "drawing" && b[2] * b[3] < 16000)) { /* its own letters are no ink of it */ const s = await sign(image, b, max, (node.text?.runs ?? []).map((r) => [r[0] + f[0], r[1] + f[1], r[2], r[3]]), onPage(plateOf(node, tree))); if (s) { node.ink = s.ink; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); } } else if (node.picture) { const flat = b[2] > 40 && b[3] > 40 ? await tones(image, b, max, 0.6) : null, s = flat && (await sign(image, b, max, over)); if (s && s.shape[2] * s.shape[3] < b[2] * b[3] * 0.95) { node.ground = flat; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); node.tone = await tone(image, [b[0] + s.shape[0], b[1] + s.shape[1], s.shape[2], s.shape[3]], max); } else node.tone = await tone(image, b, max); } } for (const c of node.children ?? []) await toned(c); }; await toned(tree);
+      const onPage = (plate) => plate && { ...plate, box: [plate.box[0] + f[0], plate.box[1] + f[1], plate.box[2], plate.box[3]] }, toned = async (node) => { if (node.at) { const b = node.at; delete node.at; if (node.picture === "icon" || (node.picture === "drawing" && b[2] * b[3] < 16000)) { /* its own letters are no ink of it */ const s = await sign(image, b, max, (node.text?.runs ?? []).map((r) => [r[0] + f[0], r[1] + f[1], r[2], r[3]]), onPage(plateOf(node, tree))); if (s) { const here = ([x, y, ...size]) => [b[0] - f[0] + x, b[1] - f[1] + y, ...size].map((n) => Math.round(n * 10) / 10); node.ink = s.ink; node.shape = here(s.shape); if (s.disc && node.picture === "icon" && !node.fill && !node.line && !node.gradient) node.disc = { box: here(s.disc.box), fill: s.disc.fill, radius: Math.round(s.disc.radius * 10) / 10 }; } } else if (node.picture) { const flat = b[2] > 40 && b[3] > 40 ? await tones(image, b, max, 0.6) : null, s = flat && (await sign(image, b, max, over)); if (s && s.shape[2] * s.shape[3] < b[2] * b[3] * 0.95) { node.ground = flat; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); node.tone = await tone(image, [b[0] + s.shape[0], b[1] + s.shape[1], s.shape[2], s.shape[3]], max); } else node.tone = await tone(image, b, max); } } for (const c of node.children ?? []) await toned(c); }; await toned(tree);
       // On a picture, the ground is what the picture shows around the part.
       const ground = el.on === "picture" ? await tones(image, [f[0] - 4, f[1] - 4, f[2] + 8, f[3] + 8], max, 0, /* what a part is filled with is not what it lies on */ tree.fill && { box: f }) ?? await tones(image, f, max) : el.on, id = parts.length + 1; const file = join(out, "parts", `${id}.png`); await cut(image, f, max).png().toFile(file); await sketchAll(tree, file, SCALE);
       parts.push({ id, kind, n, /* this one, and those that wear the same */ nodes: (all ?? [el]).map((e) => e.node), ...(stands ? { stands } : {}), ...(varies?.length ? { varies } : {}), x: Math.round(f[0]), y: Math.round(f[1]), w: Math.round(f[2] * 10) / 10, h: Math.round(f[3] * 10) / 10, on: ground, ...(el.on === "picture" ? { over: "picture" } : {}), ...(image === view ? { fixed: true } : {}), tree });
     }
-    const states = named ? {} : await statesOf(session, page, mainControls(els), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
+    const states = named ? {} : await statesOf(session, page, mainControls(els, controls), phone).catch((error) => ({ failed: String(error).slice(0, 200) }));
     const pictures = readPictures(els), big = pictures.filter((p) => p.kind !== "icon").sort((a, b) => b.share - a.share);
     writeFileSync(join(out, "elements.json"), JSON.stringify(elements, null, 1) + "\n");
     const data = {

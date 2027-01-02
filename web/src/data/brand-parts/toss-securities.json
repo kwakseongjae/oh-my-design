@@ -1,0 +1,185 @@
+{
+ "read": "2027-01-02",
+ "colors": {
+  "canvas": "거래 사이트의 바탕. 가운데 판의 둘레, 위아래의 바, 오른쪽 관심 목록과 세로 바가 모두 이 색",
+  "panel": "거래 사이트의 가운데 판",
+  "card-soft": "휴대폰 안내 화면의 카드, 상품 소개 화면의 아래쪽",
+  "notice-ground": "상품 소개 화면에서 투자 유의사항의 바탕",
+  "night": "상품 소개 화면의 검정에 가까운 첫 구역",
+  "rgba(13, 25, 74, 0.02)": "가운데 판 안의 옅은 상자. 한 주의 일정을 담은 상자 같은 것",
+  "rgba(7, 25, 76, 0.04)": "거래 사이트의 필터와 고른 목록",
+  "rgba(26, 122, 249, 0.09)": "조건을 넣은 필터, 이름 옆의 작은 라벨",
+  "rgba(26, 31, 41, 0.89)": "거래 사이트의 이름과 가격, 고른 메뉴",
+  "rgba(22, 31, 46, 0.61)": "고르지 않은 메뉴, 표의 머리글",
+  "rgba(18, 31, 51, 0.47)": "고르지 않은 탭",
+  "phone-title": "휴대폰 안내 화면의 제목",
+  "body": "휴대폰 화면에서 제목 아래 글",
+  "question-ink": "상품 소개 화면의 질문",
+  "rgba(3, 31, 63, 0.09)": "거래 사이트 목록에서 줄 사이의 선",
+  "primary": "거래 사이트의 로그인, 휴대폰 안내 화면의 주 버튼, 안내 말풍선",
+  "rising": "거래 사이트에서 오른 값",
+  "blue-deep": "거래 사이트에서 내린 값. 조건을 넣은 필터의 글자, 마우스를 올리거나 누른 로그인 버튼이기도 함"
+ },
+ "type": {
+  "products-title": "휴대폰 상품 소개 화면의 첫 제목",
+  "phone-opening": "tossinvest.com 휴대폰 안내 화면의 첫 제목",
+  "phone-card-title": "그 화면에서 카드의 제목",
+  "phone-card-text": "그 화면에서 카드의 글",
+  "list-title": "주식 골라보기에서 연 목록의 이름",
+  "products-lead": "상품 소개 화면의 첫 제목 아래 글",
+  "question": "상품 소개 화면의 질문",
+  "marketing-text": "상품 소개 화면의 설명",
+  "notice": "거래 사이트 상단 바 아래의 알림",
+  "tab-item": "거래 사이트의 메뉴와 탭",
+  "control": "거래 사이트 로그인 버튼의 글자",
+  "search-hint": "거래 사이트 검색 버튼의 안내 글",
+  "compact": "거래 사이트의 이름과 가격, 필터",
+  "table-figure": "주식 골라보기 표의 수치",
+  "change": "거래 사이트에서 지수가 오르내린 값",
+  "row-note": "거래 사이트의 작은 설명과 라벨",
+  "marketing-legal": "상품 소개 화면의 투자 유의사항"
+ },
+ "parts": {
+  "Top bar of the trading site": {
+   "title": "거래 사이트의 상단 바",
+   "use": "데스크톱 tossinvest.com의 상단 바입니다. 왼쪽에 검은 로고와 메뉴 네 개가 있고 고른 메뉴가 더 진합니다. 오른쪽에는 누를 키를 작은 회색 칸에 적은 검색 버튼과 작은 파란 로그인 버튼이 있습니다.",
+   "on": "canvas"
+  },
+  "Tabs of the trading site": {
+   "title": "거래 사이트의 탭",
+   "use": "거래 사이트 첫 화면의 목록 위에 있는 탭입니다. 고른 탭은 진하고 아래에 짧은 어두운 선이 있으며, 나머지는 더 흐립니다. 아주 얇은 선이 줄 전체를 지나갑니다. 오른쪽 끝에는 요약을 접는 작은 버튼이 있고, 목록에는 적지 않았습니다.",
+   "on": "panel"
+  },
+  "Row of the watch list": {
+   "title": "관심 목록의 줄",
+   "use": "거래 사이트 오른쪽 목록의 한 줄입니다. 모서리가 둥근 작은 타일에 회사 로고가 있고 그 모퉁이에 아주 작은 국기가 겹칩니다. 이어서 종목 이름, 오른쪽으로 맞춘 가격과 그 아래의 등락액과 등락률, 회색 하트가 놓입니다. 등락은 여기처럼 내리면 파랑, 오르면 빨강입니다.",
+   "on": "canvas"
+  },
+  "Tip over the page": {
+   "title": "화면 위의 안내 말풍선",
+   "use": "거래 사이트 첫 화면 위에 겹쳐 새로운 것을 알려 주는 파란 상자입니다. 굵은 한 줄과 흰 글 두 줄, 닫는 둥근 버튼이 있습니다. 화면이 열렸을 때 그 버튼에는 어두운 고리가 둘러져 있었고, 목록에는 적지 않았습니다.",
+   "on": "panel"
+  },
+  "Button that adds a filter": {
+   "title": "필터를 더하는 버튼",
+   "use": "거래 사이트의 주식 골라보기에 있습니다. 거의 보이지 않는 옅은 바탕의 작은 버튼이고, 글자 앞에 조절 막대 기호가 있습니다.",
+   "on": "panel"
+  },
+  "Filter that is set": {
+   "title": "조건을 넣은 필터",
+   "use": "필터를 더하는 버튼의 오른쪽에 있고 높이가 같습니다. 옅은 파란 바탕에 파란 글자와 파란 화살표가 있고, 이 필터에는 국기도 붙어 있습니다.",
+   "on": "panel"
+  },
+  "Chosen list in the stock picker": {
+   "title": "주식 골라보기에서 고른 목록",
+   "use": "주식 골라보기 왼쪽의 목록 가운데 하나입니다. 지금 연 목록은 모서리가 둥근 옅은 바탕 위에 놓이고, 이름 뒤에 작은 파란 라벨이 붙기도 합니다.",
+   "on": "panel"
+  },
+  "Bar at the foot of the phone page": {
+   "title": "휴대폰 안내 화면의 아래쪽 바",
+   "use": "휴대폰으로 tossinvest.com을 열면 맨 아래에 머무는 바입니다. 컴퓨터로 접속하라는 한 줄과 주소를 복사하는 큰 파란 버튼이 있고, 위쪽은 화면으로 옅게 스며듭니다.",
+   "on": "#ffffff"
+  },
+  "Card of the phone page": {
+   "title": "휴대폰 안내 화면의 카드",
+   "use": "tossinvest.com 휴대폰 안내 화면의 카드입니다. 모서리가 크게 둥근 옅은 회색 카드에 굵은 두 줄 제목과 두 줄 글이 있고, 거래 사이트를 그린 그림이 카드 끝까지 이어집니다.",
+   "on": "#ffffff"
+  },
+  "Opening of the page on products": {
+   "title": "상품 소개 화면의 첫 구역",
+   "use": "휴대폰 home.tossinvest.com의 첫 구역입니다. 검정에 가까운 바탕 가운데에 흰 제목과 조금 흐린 글 두 줄이 놓이고, 그 아래에 차트가 든 유리 창 그림이 있습니다.",
+   "on": "night"
+  },
+  "Question on the page on products": {
+   "title": "상품 소개 화면의 질문",
+   "use": "휴대폰 home.tossinvest.com의 접혀 있는 질문입니다. 모서리가 크게 둥근 아주 옅은 바탕에 굵은 글자가 있고 오른쪽에 화살표가 있습니다.",
+   "on": "#ffffff"
+  }
+ },
+ "slots": {
+  "tab": "탭",
+  "name of the stock": "종목 이름",
+  "change of the day": "등락액과 등락률",
+  "price now": "현재 가격",
+  "tip text": "안내 글",
+  "tip title": "안내 제목",
+  "name of the list": "목록 이름",
+  "card title": "카드 제목",
+  "card text": "카드 글",
+  "page title": "화면 제목",
+  "lines under the title": "제목 아래 글",
+  "question": "질문"
+ },
+ "samples": {
+  "Tabs of the trading site": {
+   "tab": [
+    {
+     "en": "Day chart",
+     "ko": "오늘의 차트"
+    },
+    {
+     "en": "News",
+     "ko": "소식"
+    },
+    {
+     "en": "Calendar",
+     "ko": "일정"
+    }
+   ]
+  },
+  "Tip over the page": {
+   "tip text": [
+    {
+     "en": "Two short lines that say where the new thing is and what it is called",
+     "ko": "새로 생긴 것이 어디에 있고 이름이 무엇인지 알려 주는 두 줄짜리 글"
+    }
+   ]
+  },
+  "Card of the phone page": {
+   "card title": [
+    {
+     "en": "A wider view on a computer",
+     "ko": "PC의 큰 화면에서 더 넓게 보기"
+    }
+   ],
+   "card text": [
+    {
+     "en": "Two lines under the title that say what the drawing below it shows",
+     "ko": "제목 아래에서 그림이 무엇을 보여 주는지 적는 두 줄짜리 글"
+    }
+   ]
+  },
+  "Opening of the page on products": {
+   "lines under the title": [
+    {
+     "en": "Two short lines that say what one finds on this page",
+     "ko": "이 화면에서 무엇을 소개하는지 짧게 적는 두 줄짜리 글"
+    }
+   ]
+  },
+  "Question on the page on products": {
+   "question": [
+    {
+     "en": "Where can I make the letters on this page larger?",
+     "ko": "이 화면의 글자는 어디에서 더 크게 바꾸나요?"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Row of the watch list": {
+   "1": {
+    "icon": "building-2",
+    "ink": "body"
+   },
+   "3": {
+    "icon": "flag"
+   }
+  },
+  "Filter that is set": {
+   "1": {
+    "icon": "flag"
+   }
+  }
+ }
+}

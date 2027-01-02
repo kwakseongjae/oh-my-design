@@ -4,6 +4,7 @@ import { colourLine, isRound, shadeOf } from "./words";
 describe("colours in words", () => {
   it("names a colour as a person would at a glance", () => {
     expect(["#ffffff", "#f2f3f6", "#868b94", "#414552", "#212124"].map((h) => shadeOf(h).tone)).toEqual(["white", "lightGrey", "grey", "darkGrey", "black"]);
+    expect(["#faf9f5", "#f5f4ed", "#fafafa", "#f4f5f8", "#fffffe"].map((h) => shadeOf(h).tone)).toEqual(["cream", "cream", "white", "lightGrey", "white"]);
     expect(shadeOf("#ff6f0f")).toEqual({ family: "orange" });
     expect(shadeOf("#533afd")).toEqual({ family: "indigo" });
     expect(shadeOf("#06c755")).toEqual({ family: "green" });

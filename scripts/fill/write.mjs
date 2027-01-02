@@ -118,10 +118,23 @@ export function stacksOf({ tokens, verification_v2: { claims } }) {
 /** One published file, in whatever version, or one page. */
 export const sameFile = (a, b) => { const [x, y] = [a, b].map((url) => url.replace(/@\d[^/]*(?=\/)|(?<=\/blob\/)[^/]+/, "")); return x === y; };
 
+/**
+ * What stood in the record before keeps its place there, and a claim the order of its fields; what is new comes after. A later run
+ * lets go of its claims and its places first and takes them up again: without this they would come back in another order, a change
+ * that changes nothing.
+ */
+export function inOldOrder(now, was) {
+  const first = (keys, old) => { const has = new Set(keys), had = new Set(old); return [...old.filter((k) => has.has(k)), ...keys.filter((k) => !had.has(k))]; }, sorted = (o, old = {}) => Object.fromEntries(first(Object.keys(o), Object.keys(old)).map((k) => [k, o[k]])), byId = (list, old = []) => first(list.map((x) => x.id), old.map((x) => x.id)).map((id) => list.find((x) => x.id === id));
+  const claims = sorted(now.claims, was.claims); for (const k of Object.keys(claims)) claims[k] = sorted(claims[k], was.claims[k]); return { ...now, surfaces: byId(now.surfaces, was.surfaces), sources: byId(now.sources, was.sources), claims };
+}
+
 /** record, before: .verification.md, and what sourceOf gives, in place of the ones on disk, for the tests. */
 export function prepare(id, c, { record, before: given } = {}) {
   const dir = join(WEB, "references", id), before = given ?? sourceOf(id), fm = structuredClone(before.fm), { tokens, verification_v2: v2 } = fm, named = new Set(), added = [], korean = koreanOf(c), problems = [...c.wrong, ...korean.problems], moved = [], came = [], went = [], kept = record ?? (existsSync(join(dir, ".verification.md")) ? readFileSync(join(dir, ".verification.md"), "utf8") : ""); let { body } = before;
   if (problems.length) return { problems };
+
+  /* a name that belongs to another value now: the old one goes on under its own, with the evidence it had */
+  for (const { from, to, why } of c.renames ?? []) { const was = tokens.colors?.[from]; if (was === undefined || tokens.colors[to] !== undefined) continue; tokens.colors = Object.fromEntries(Object.entries(tokens.colors).map(([k, v]) => [k === from ? to : k, v])); const had = v2.claims[`tokens.colors.${from}`]; if (had) { v2.claims[`tokens.colors.${to}`] = had; delete v2.claims[`tokens.colors.${from}`]; } moved.push({ what: `\`${from}\`, called \`${to}\` now`, text: `- ${from}: ${was}${had ? ` (${had.captured}, ${v2.sources.find((s) => s.id === had.source_id)?.url})` : ""}\n\n${why.trim()}` }); named.add(`colors.${from}`).add(`colors.${to}`); }
 
   /* where: a surface and a source for each screen, and for each published file */
   const have = (list, item, same) => { const known = list.find(same); if (known) return known; let id = item.id; for (let n = 1; list.some((x) => x.id === id); n++) id = `${item.id}-${(item.inspected ?? item.captured).slice(0, 7)}${n > 1 ? `-${n}` : ""}`; const fresh = { ...item, id }; list.push(fresh); added.push(id); return fresh; };
@@ -202,8 +215,10 @@ export function prepare(id, c, { record, before: given } = {}) {
   }
   body = body.replace(/\n{3,}/g, "\n\n");
 
+  fm.verification_v2 = inOldOrder(v2, before.fm.verification_v2);
+
   /* a contrast below 4.5:1 is stated, as the format asks */
-  const low = contrastGaps(runLint(renderReference(dir, textOf({ fm, body })).designMd)).filter((note) => fresh.some(({ name }) => note.includes(`\`${name}\``)) && !body.includes(note)); if (low.length) { body = under(body, "### Known Gaps", low.join("\n")); came.push("## Governance", "### Known Gaps", ...low); }
+  const low = contrastGaps(runLint(renderReference(dir, textOf({ fm, body })).designMd)).filter((note) => fresh.some(({ name }) => note.includes(`\`${name}\``)) && !body.includes(note)); if (low.length) { /* the last thing in the last section; a file that had nothing to say there gets both */ const [head, gaps] = ["## Governance", "### Known Gaps"].map((h) => `\n${body}\n`.includes(`\n${h}\n`)); body = gaps ? under(body, "### Known Gaps", low.join("\n")) : `${body.trimEnd()}\n\n${head ? "" : "## Governance\n\n"}### Known Gaps\n\n${low.join("\n")}\n`; came.push("## Governance", "### Known Gaps", ...low); }
   const text = textOf({ fm, body }), made = renderReference(dir, text); problems.push(...made.problems);
 
   /* nothing else may have changed */
@@ -211,7 +226,7 @@ export function prepare(id, c, { record, before: given } = {}) {
   for (const path of differences(parseV3(plain.designMd).frontmatter, parseV3(made.designMd).frontmatter)) if (!covered(path)) strays.push(`field ${path}`);
   const prose = lineChanges(parseV3(plain.designMd).body, parseV3(made.designMd).body), may = (line, list) => !line.trim() || list.some((l) => l.trim() === line.trim()); for (const line of prose.gone) if (!may(line, went) && !may(line, came)) strays.push(`line gone: ${line.slice(0, 90)}`); for (const line of prose.come) if (!may(line, came)) strays.push(`line come: ${line.slice(0, 90)}`);
   for (const path of differences(disk.side.verification_v2.claims, side.verification_v2.claims)) if (!covered(path)) strays.push(`claim ${path}`);
-  for (const list of ["surfaces", "sources"]) { const stayed = disk.side.verification_v2[list].filter((x) => !left.has(`${list} ${x.id}`)); if (JSON.stringify(stayed) !== JSON.stringify(side.verification_v2[list].slice(0, stayed.length))) strays.push(`${list} that were there`); }
+  for (const list of ["surfaces", "sources"]) { const stayed = disk.side.verification_v2[list].filter((x) => !left.has(`${list} ${x.id}`)); if (stayed.some((x) => JSON.stringify(x) !== JSON.stringify(side.verification_v2[list].find((y) => y.id === x.id)))) strays.push(`${list} that were there`); }
   for (const key of ["catalog", "tokens", "fonts"]) if (differences(disk.side[key] ?? null, side[key] ?? null).length) strays.push(`reference.json ${key}`);
   problems.push(...strays.map((s) => `changes though nobody named it: ${s}`));
   // Read on these screens, now or in an earlier run of the same day.
@@ -223,7 +238,7 @@ export function prepare(id, c, { record, before: given } = {}) {
 const WHOLE = "whole screens", IN_PART = "screens, some read only in part", proofOf = (day, seen) => `## Proof — ${day}, ${seen}\n`;
 /** The record beside the file: where each new thing was read, and what was moved out of the file. */
 export function recordOf(c, { moved, ours, titles }) {
-  const cut = (l) => l.tall > l.height, at = (from) => (from.kind === "published" ? `\`${from.pointer}\`` : from.screen), proof = [proofOf(c.read, c.sweeps.some(cut) ? IN_PART : WHOLE).trimEnd(), "", `Headless Chrome that says so, signed out, ${c.sweeps.some((l) => l.press) ? "nothing sent, and nothing pressed but the button that is named with its page below" : "nothing pressed or sent"}. A value is the computed style of what was painted or, where a pointer stands beside it, what the company publishes.`, "", ...c.sweeps.map((l) => `- ${l.screen}: ${l.url} · ${l.width} wide${cut(l) ? ` · the first ${l.height}px of ${l.tall}px` : ""} · ${l.date} · sweep ${l.hash}${l.kind === "design-system" ? " · the system's own documentation, only the parts it names" : ""}${l.press ? `, after a press on "${l.press}"` : ""}${l.system ? ` · ${l.system.shared} of its custom properties have the name of a published one; ${l.system.differ.length ? `${l.system.differ.length} differ: ${[...l.system.differ].sort((a, b) => a.page.length - b.page.length).slice(0, 2).map((d) => `\`${d.name}\` is ${d.page.slice(0, 60)}, published ${d.published.at(-1).slice(0, 60)}`).join("; ")}${l.system.differ.length > 2 ? " and others" : ""}` : "all have its value"}` : ""}`), "",
+  const cut = (l) => l.tall > l.height, at = (from) => (from.kind === "published" ? `\`${from.pointer}\`` : from.screen), proof = [proofOf(c.read, c.sweeps.some(cut) ? IN_PART : WHOLE).trimEnd(), "", `Headless Chrome that says so, signed out, ${c.sweeps.some((l) => l.press) ? "nothing sent, and nothing pressed but the button that is named with its page below" : "nothing pressed or sent"}. ${c.states.length ? `How a control looks under a pointer, pressed and in keyboard focus was read by telling the browser to show it in that state${c.states.some((s) => s.kind === "field") ? "; a field was given the focus itself" : ""}. ` : ""}A value is the computed style of what was painted or, where a pointer stands beside it, what the company publishes.`, "", ...c.sweeps.map((l) => `- ${l.screen}: ${l.url} · ${l.width} wide${cut(l) ? ` · the first ${l.height}px of ${l.tall}px` : ""} · ${l.date} · sweep ${l.hash}${l.kind === "design-system" ? " · the system's own documentation, only the parts it names" : ""}${l.press ? `, after a press on "${l.press}"` : ""}${l.system ? ` · ${l.system.shared} of its custom properties have the name of a published one; ${l.system.differ.length ? `${l.system.differ.length} differ: ${[...l.system.differ].sort((a, b) => a.page.length - b.page.length).slice(0, 2).map((d) => `\`${d.name}\` is ${d.page.slice(0, 60)}, published ${d.published.at(-1).slice(0, 60)}`).join("; ")}${l.system.differ.length > 2 ? " and others" : ""}` : "all have its value"}` : ""}`), "",
     ...c.colors.filter((x) => !x.token || ours(`colors.${x.name}`, x.from)).map((x) => `- \`${x.token ? x.name : x.value}\`${x.token ? ` ${x.value}` : ""}: ${at(x.from)}${x.area >= 0.001 ? `, ${Math.round(x.area * 1000) / 10}% of what is seen` : ""}${x.letters >= 0.001 ? `, ${Math.round(x.letters * 1000) / 10}% of the letters` : ""}`), ...c.type.filter((t) => ours(`typography.${t.name}.size`, t.from)).map((t) => `- \`${t.name}\` ${t.size}px / ${t.weight} / ${t.line}px: ${at(t.from)}`), ...c.rounded.filter((r) => ours(`rounded.${r.name}`, r.from)).map((r) => `- \`${r.name}\` ${r.value}px: ${at(r.from)}`), ...c.scales.map((s) => `- ${s.title.en}: ${s.rows.flatMap((r) => r.values.map((v) => at(v.from))).join(", ")}`), ...c.parts.map((p) => `- ${p.title.en}: ${p.cut.replace(/^sweep\/|\.png$/g, "").replace("/parts/", ", part ")}, ${p.w} × ${p.h}px${p.twice?.length ? `; painted there in two layers of one frame and written once: ${p.twice.join(", ")}` : ""}`), "", `${SIGNED}${titles.map((t) => `\`${t}\``).join(", ")}`, ""].join("\n");
   return { proof, moved: moved.length ? [`## Moved out of DESIGN.md — ${c.read}`, "", "How values were measured and corrected, word for word as it stood in the file.", "", ...moved.flatMap(({ what, text }) => [`### From: ${what}`, "", text.replace(/^(#{1,4}) /gm, "#### ").replace(/^---$/gm, ""), ""])].join("\n") : "" };
 }
