@@ -23,13 +23,13 @@
   "today-chosen": "라인 투데이에서 고른 채널"
  },
  "type": {
-  "market-headline": "데스크톱 크리에이터스 마켓의 첫 제목",
-  "market-section": "데스크톱 크리에이터스 마켓의 구역 제목",
-  "market-headline-phone": "휴대폰 크리에이터스 마켓의 첫 제목",
-  "market-section-phone": "휴대폰 크리에이터스 마켓의 구역 제목",
+  "marketing-creators-headline": "데스크톱 크리에이터스 마켓의 첫 제목",
+  "marketing-creators-section": "데스크톱 크리에이터스 마켓의 구역 제목",
+  "marketing-creators-headline-phone": "휴대폰 크리에이터스 마켓의 첫 제목",
+  "marketing-creators-section-phone": "휴대폰 크리에이터스 마켓의 구역 제목",
   "market-lead": "데스크톱 크리에이터스 마켓에서 구역 제목 아래의 글",
   "market-button": "크리에이터스 마켓 큰 버튼의 글자",
-  "help-title": "휴대폰 고객센터의 초록 제목",
+  "help-lead": "휴대폰 고객센터의 초록 제목",
   "help-question": "고객센터의 질문과 버튼",
   "help-row": "고객센터 도움말 가이드의 줄",
   "help-note": "고객센터의 작은 글",

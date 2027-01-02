@@ -1565,121 +1565,121 @@
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-headline.fontSize": {
+      "typography.marketing-creators-headline.fontSize": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-headline.fontWeight": {
+      "typography.marketing-creators-headline.fontWeight": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-headline.lineHeight": {
+      "typography.marketing-creators-headline.lineHeight": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-headline.fontFamily": {
+      "typography.marketing-creators-headline.fontFamily": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-headline.use": {
+      "typography.marketing-creators-headline.use": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "editorial",
         "captured": "2027-01-02"
       },
-      "typography.market-section.fontSize": {
+      "typography.marketing-creators-section.fontSize": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-section.fontWeight": {
+      "typography.marketing-creators-section.fontWeight": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-section.lineHeight": {
+      "typography.marketing-creators-section.lineHeight": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-section.fontFamily": {
+      "typography.marketing-creators-section.fontFamily": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-section.use": {
+      "typography.marketing-creators-section.use": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "editorial",
         "captured": "2027-01-02"
       },
-      "typography.market-headline-phone.fontSize": {
+      "typography.marketing-creators-headline-phone.fontSize": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-headline-phone.fontWeight": {
+      "typography.marketing-creators-headline-phone.fontWeight": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-headline-phone.lineHeight": {
+      "typography.marketing-creators-headline-phone.lineHeight": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-headline-phone.fontFamily": {
+      "typography.marketing-creators-headline-phone.fontFamily": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-headline-phone.use": {
+      "typography.marketing-creators-headline-phone.use": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "editorial",
         "captured": "2027-01-02"
       },
-      "typography.market-section-phone.fontSize": {
+      "typography.marketing-creators-section-phone.fontSize": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-section-phone.fontWeight": {
+      "typography.marketing-creators-section-phone.fontWeight": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-section-phone.lineHeight": {
+      "typography.marketing-creators-section-phone.lineHeight": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-section-phone.fontFamily": {
+      "typography.marketing-creators-section-phone.fontFamily": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.market-section-phone.use": {
+      "typography.marketing-creators-section-phone.use": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "editorial",
@@ -1745,31 +1745,31 @@
         "method": "editorial",
         "captured": "2027-01-02"
       },
-      "typography.help-title.fontSize": {
+      "typography.help-lead.fontSize": {
         "surface_id": "help-phone",
         "source_id": "help-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.help-title.fontWeight": {
+      "typography.help-lead.fontWeight": {
         "surface_id": "help-phone",
         "source_id": "help-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.help-title.lineHeight": {
+      "typography.help-lead.lineHeight": {
         "surface_id": "help-phone",
         "source_id": "help-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.help-title.fontFamily": {
+      "typography.help-lead.fontFamily": {
         "surface_id": "help-phone",
         "source_id": "help-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "typography.help-title.use": {
+      "typography.help-lead.use": {
         "surface_id": "help-phone",
         "source_id": "help-phone-live",
         "method": "editorial",
@@ -1931,25 +1931,25 @@
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "rounded.help-panel": {
+      "rounded.help-list": {
         "surface_id": "help-phone",
         "source_id": "help-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "rounded.help-row": {
+      "rounded.help-entry": {
         "surface_id": "help-phone",
         "source_id": "help-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "rounded.market-panel": {
+      "rounded.creators-box": {
         "surface_id": "creators-phone",
         "source_id": "creators-phone-live",
         "method": "computed-style",
         "captured": "2027-01-02"
       },
-      "rounded.service-card": {
+      "rounded.service-box": {
         "surface_id": "home-2027-01",
         "source_id": "home-live-2027-01",
         "method": "computed-style",
@@ -2286,25 +2286,25 @@
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.market-headline.use",
+        "path": "typography.marketing-creators-headline.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.market-section.use",
+        "path": "typography.marketing-creators-section.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.market-headline-phone.use",
+        "path": "typography.marketing-creators-headline-phone.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.market-section-phone.use",
+        "path": "typography.marketing-creators-section-phone.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -2322,7 +2322,7 @@
       {
         "severity": "warning",
         "rule": null,
-        "path": "typography.help-title.use",
+        "path": "typography.help-lead.use",
         "message": "'use' is not a recognized typography property. Valid properties: fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, fontFeature, fontVariation."
       },
       {
@@ -2779,13 +2779,13 @@
       "typography.body-1.fontSize",
       "typography.body-2.fontSize",
       "typography.body-4.fontSize",
-      "typography.market-headline.fontSize",
-      "typography.market-section.fontSize",
-      "typography.market-headline-phone.fontSize",
-      "typography.market-section-phone.fontSize",
+      "typography.marketing-creators-headline.fontSize",
+      "typography.marketing-creators-section.fontSize",
+      "typography.marketing-creators-headline-phone.fontSize",
+      "typography.marketing-creators-section-phone.fontSize",
       "typography.market-lead.fontSize",
       "typography.market-button.fontSize",
-      "typography.help-title.fontSize",
+      "typography.help-lead.fontSize",
       "typography.help-question.fontSize",
       "typography.help-row.fontSize",
       "typography.help-note.fontSize",
@@ -2795,10 +2795,10 @@
       "rounded.button-large",
       "rounded.full",
       "rounded.help-button",
-      "rounded.help-panel",
-      "rounded.help-row",
-      "rounded.market-panel",
-      "rounded.service-card"
+      "rounded.help-list",
+      "rounded.help-entry",
+      "rounded.creators-box",
+      "rounded.service-box"
     ],
     "order": {
       "": [

@@ -162,25 +162,25 @@ typography:
     lineHeight: 20.01px
     fontFamily: Arial, sans-serif
     use: line.me description
-  market-headline:
+  marketing-creators-headline:
     fontSize: 67px
     fontWeight: 800
     lineHeight: 87px
     fontFamily: LINESeedKO, Tahoma, Hiragino Kaku Gothic ProN, Meiryo, MS PGothic, sans-serif
     use: first headline of Creators Market on a desktop
-  market-section:
+  marketing-creators-section:
     fontSize: 36px
     fontWeight: 700
     lineHeight: 47px
     fontFamily: LINESeedKO, Tahoma, Hiragino Kaku Gothic ProN, Meiryo, MS PGothic, sans-serif
     use: titles of its sections on a desktop
-  market-headline-phone:
+  marketing-creators-headline-phone:
     fontSize: 36px
     fontWeight: 800
     lineHeight: 46px
     fontFamily: LINESeedKO, Tahoma, Hiragino Kaku Gothic ProN, Meiryo, MS PGothic, sans-serif
     use: first headline of Creators Market on a phone
-  market-section-phone:
+  marketing-creators-section-phone:
     fontSize: 26px
     fontWeight: 700
     lineHeight: 34px
@@ -198,7 +198,7 @@ typography:
     lineHeight: 28px
     fontFamily: LINESeedKO, Tahoma, Hiragino Kaku Gothic ProN, Meiryo, MS PGothic, sans-serif
     use: words of the large buttons of Creators Market
-  help-title:
+  help-lead:
     fontSize: 27px
     fontWeight: 700
     lineHeight: 37.8px
@@ -239,10 +239,10 @@ rounded:
   button-large: 6px
   full: 9999px
   help-button: 10px
-  help-panel: 12px
-  help-row: 14px
-  market-panel: 16px
-  service-card: 4px
+  help-list: 12px
+  help-entry: 14px
+  creators-box: 16px
+  service-box: 4px
 spacing:
   gutter-4-column: 5
   gutter-3-column: 8
