@@ -1,0 +1,256 @@
+{
+ "read": "2027-01-02",
+ "opening": "Banner that opens the home page",
+ "colors": {
+  "canvas": "화면과 카드의 바탕",
+  "block": "문 셋, 강의의 첫 라벨, 수강생 이야기 아래의 넓은 버튼",
+  "footer": "모든 화면의 맨 아래",
+  "notice": "상단 바 위의 알림 띠",
+  "story-ground": "첫 화면에서 수강생 이야기를 놓는 구역",
+  "bootcamp-ground": "부트캠프 사이트의 구역 바탕",
+  "course-dark": "과정 하나를 소개하는 휴대폰 화면의 바탕",
+  "label-ground": "강의의 둘째 라벨부터, 상단 바의 라벨",
+  "primary-weak": "모집 중 라벨의 바탕",
+  "foreground": "강의 제목과 첫 화면의 메뉴. 디자인 시스템에서는 보통 글자의 색",
+  "ink-strong": "첫 화면에서 구역의 제목",
+  "bootcamp-ink": "부트캠프 사이트의 제목과 질문",
+  "muted-secondary": "부트캠프 사이트에서 제목 아래의 글",
+  "subtle": "강의의 회색 줄, 상단 바의 라벨",
+  "hint": "푸터 묶음의 이름, 디자인 시스템에서 빈 입력칸의 안내 글",
+  "on-dark-muted": "문에서 누르는 글자, 푸터의 작은 글",
+  "on-dark": "푸터의 링크",
+  "muted": "부트캠프 사이트의 작은 회색 글",
+  "edge": "입력칸과 칩의 테두리, 낱말 사이의 선",
+  "hairline": "부트캠프 사이트에서 질문 사이의 선",
+  "primary": "로고, 지원하는 버튼, 지금 있는 곳, 모집 중인 것",
+  "primary-strong": "디자인 시스템의 주황 버튼이 처리 중일 때",
+  "error": "꼭 채워야 하는 칸 옆의 별표"
+ },
+ "type": {
+  "hero": "배너의 제목",
+  "door-title": "문에 적는 이름",
+  "section": "첫 화면에서 구역의 제목",
+  "door-lead": "문에서 이름 위의 글",
+  "banner-action": "배너에서 누르는 글자",
+  "card-title": "강의 제목, 문에서 누르는 글자",
+  "banner-text": "배너 제목 아래의 글",
+  "menu": "상단 바의 메뉴, 디자인 시스템의 버튼 글자",
+  "label-strong": "상단 바의 라벨, 푸터의 링크",
+  "label": "강의의 라벨",
+  "card-note": "강의의 회색 줄",
+  "door-lead-phone": "휴대폰에서 문의 이름 위의 글",
+  "bootcamp-section": "부트캠프 사이트에서 구역의 제목",
+  "question": "부트캠프 사이트의 질문과 큰 버튼",
+  "body": "부트캠프 사이트의 글. 2026년 첫 화면에서도 같은 크기였습니다",
+  "field": "디자인 시스템의 입력칸, 칩, 탭의 글자",
+  "field-note": "디자인 시스템에서 입력칸의 이름과 도움말",
+  "section-heading": "2026년 첫 화면에서 강의 구역의 제목입니다. 2027년 1월의 제목은 더 작습니다",
+  "search": "2026년 7월 첫 화면의 검색칸 글자입니다. 2027년 1월에는 그 칸이 없습니다"
+ },
+ "parts": {
+  "Top bar": {
+   "title": "상단 바",
+   "use": "데스크톱에서 알림을 적은 어두운 띠 아래에 놓입니다. 주황 로고, 메뉴 여섯, 그중 둘에 붙은 작은 회색 라벨, 기업용 메뉴 앞의 얇은 세로선이 있고, 오른쪽 끝에 회색 로그인 글자가 있습니다. 휴대폰에서는 로고와 메뉴 기호만 남습니다.",
+   "on": "canvas"
+  },
+  "Banner that opens the home page": {
+   "title": "첫 화면을 여는 배너",
+   "use": "데스크톱에서 모서리가 둥근 넓고 어두운 배너이고, 앞뒤 배너가 창의 양쪽 끝에 조금씩 보입니다. 왼쪽에 굵은 흰 제목과 글 한 줄, 누르는 글자가 있고 나머지는 그림이 채웁니다. 오른쪽 아래의 어두운 알약이 배너를 세고 넘깁니다.",
+   "on": "canvas"
+  },
+  "Door to a kind of course": {
+   "title": "과정으로 들어가는 문",
+   "use": "데스크톱 첫 화면에 셋이 나란히 놓이는 검정에 가까운 세로 카드입니다. 위에는 흰 글 한 줄과 더 크고 굵은 이름, 가운데에는 주황 유리 물건, 아래에는 조금 밝은 띠가 있습니다. 띠 안에 화살표를 얹은 흰 네모와 회색 글자가 놓입니다.",
+   "on": "canvas"
+  },
+  "Door to a kind of course, phone": {
+   "title": "과정으로 들어가는 문, 휴대폰",
+   "use": "같은 문 셋이 휴대폰에서는 위아래로 놓인 낮은 줄이 됩니다. 검정에 가까운 바탕에 왼쪽부터 주황 물건, 작은 흰 글과 그 아래의 굵은 이름, 화살표가 옵니다.",
+   "on": "canvas"
+  },
+  "Course on the home page": {
+   "title": "첫 화면의 강의",
+   "use": "데스크톱에서는 넷, 휴대폰에서는 둘이 나란히 놓이고 테두리와 그림자가 없습니다. 모서리가 둥근 그림, 제목, 길이와 대상을 적은 회색 줄, 작고 네모난 라벨이 있습니다. 첫 라벨은 검정에 가깝고 나머지는 옅은 회색입니다.",
+   "on": "canvas"
+  },
+  "Question of the bootcamp site": {
+   "title": "부트캠프 사이트의 질문",
+   "use": "데스크톱 부트캠프 사이트의 아래쪽에 모여 있는 질문입니다. 왼쪽에 굵은 질문, 오른쪽에 얇은 화살표, 아래에 옅은 선이 있습니다. 휴대폰에서는 줄이 낮고 글자가 작습니다.",
+   "on": "canvas"
+  },
+  "Round orange button of the bootcamp site": {
+   "title": "부트캠프 사이트의 둥근 주황 버튼",
+   "use": "부트캠프 사이트에서 구역 아래 가운데에 놓입니다. 완전히 둥글고, 주황 바탕에 굵은 흰 글자입니다. 데스크톱에서 마우스를 올리거나 눌렀을 때 달라지는 것은 없었고, 키보드로 고르면 브라우저가 기본으로 그리는 고리가 둘립니다.",
+   "on": "canvas"
+  },
+  "Bar at the foot of a course, phone": {
+   "title": "과정 화면의 아래쪽 바, 휴대폰",
+   "use": "과정 하나를 소개하는 휴대폰 화면의 맨 아래에 머뭅니다. 어두운 화면 위에 흰 바를 놓고, 가운데에 짧은 글 한 줄과 화살표가 붙은 넓은 주황 버튼을 둡니다.",
+   "on": "course-dark"
+  },
+  "Button of the design system": {
+   "title": "디자인 시스템의 버튼",
+   "use": "공개된 디자인 시스템에서 첫째로 나오는 버튼입니다. 주황 바탕에 흰 글자이고 모서리가 조금만 둥급니다. 옆에는 검정에 가까운 것, 회색인 것, 테두리만 있는 것이 있습니다. 누를 수 없을 때는 옅은 회색이 되고, 처리 중일 때는 주황이 짙어지며 글자 자리에 도는 호가 놓입니다.",
+   "on": "story-ground"
+  },
+  "Text field of the design system": {
+   "title": "디자인 시스템의 입력칸",
+   "use": "빨간 별표를 붙인 작은 이름, 얇은 회색 테두리의 흰 칸, 그 안의 기호와 무엇을 적을지 알려 주는 회색 글이 있습니다. 칸 아래에는 왼쪽에 회색 도움말, 오른쪽에 글자 수가 놓입니다.",
+   "on": "canvas"
+  },
+  "Round tabs of the design system": {
+   "title": "디자인 시스템의 둥근 탭",
+   "use": "완전히 둥근 탭이 한 줄로 놓입니다. 고른 것은 검정에 가까운 바탕에 흰 글자, 나머지는 얇은 회색 테두리의 흰 바탕입니다. 새로운 것이 있는 탭에는 작은 주황 점을 붙입니다.",
+   "on": "story-ground"
+  },
+  "Chosen chip of the design system": {
+   "title": "디자인 시스템의 고른 칩",
+   "use": "고른 칩입니다. 옅은 주황 바탕에 주황 테두리를 두르고 체크와 주황 글자를 씁니다. 고르지 않은 칩은 회색 테두리에 짙은 글자이고 체크가 없습니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "title of the banner": "배너 제목",
+  "line of text": "글 한 줄",
+  "words to tap": "누르는 글자",
+  "which of how many": "02 / 05",
+  "who it is for": "누구를 위한지",
+  "name of the course kind": "과정 이름",
+  "words to enter": "들어가는 글자",
+  "course title": "강의 제목",
+  "length": "2시간",
+  "for whom": "대상",
+  "where": "장소",
+  "first label": "라벨",
+  "second label": "둘째 라벨",
+  "question": "질문",
+  "short line": "짧은 글",
+  "note under the field": "칸 아래의 도움말",
+  "count of letters": "0 / 10"
+ },
+ "samples": {
+  "Banner that opens the home page": {
+   "title of the banner": [
+    {
+     "en": "Your first helper, built by you",
+     "ko": "내 손으로 만드는 첫 도우미 수업"
+    }
+   ],
+   "line of text": [
+    {
+     "en": "After work, from home, together",
+     "ko": "퇴근하고 집에서, 함께 천천히 배웁니다"
+    }
+   ],
+   "words to tap": [
+    {
+     "en": "See the class",
+     "ko": "수업 살펴보기"
+    }
+   ]
+  },
+  "Door to a kind of course": {
+   "who it is for": [
+    {
+     "en": "When you start from zero",
+     "ko": "처음부터 배우고 싶다면"
+    }
+   ],
+   "name of the course kind": [
+    {
+     "en": "First steps",
+     "ko": "첫걸음"
+    }
+   ],
+   "words to enter": [
+    {
+     "en": "Go to First steps",
+     "ko": "첫걸음으로 가기"
+    }
+   ]
+  },
+  "Door to a kind of course, phone": {
+   "who it is for": [
+    {
+     "en": "When you start from zero",
+     "ko": "처음부터 배우고 싶다면"
+    }
+   ],
+   "name of the course kind": [
+    {
+     "en": "First steps",
+     "ko": "첫걸음"
+    }
+   ]
+  },
+  "Course on the home page": {
+   "course title": [
+    {
+     "en": "Tidy up a report with a helper",
+     "ko": "도우미와 함께 보고서 정리하기"
+    }
+   ],
+   "length": [
+    {
+     "en": "3 hours",
+     "ko": "3시간"
+    }
+   ],
+   "where": [
+    {
+     "en": "Online",
+     "ko": "온라인"
+    }
+   ],
+   "first label": [
+    {
+     "en": "One day",
+     "ko": "하루"
+    }
+   ],
+   "second label": [
+    {
+     "en": "Beginners",
+     "ko": "처음 배우기"
+    }
+   ],
+   "for whom": [
+    {
+     "en": "Everyone",
+     "ko": "누구나"
+    }
+   ]
+  },
+  "Question of the bootcamp site": {
+   "question": [
+    {
+     "en": "Can I join if I have never written code?",
+     "ko": "코드를 한 번도 써 본 적이 없어도 되나요?"
+    }
+   ]
+  },
+  "Bar at the foot of a course, phone": {
+   "short line": [
+    {
+     "en": "Make your first helper this spring",
+     "ko": "올봄, 첫 도우미를 만들어 봐요"
+    }
+   ]
+  },
+  "Text field of the design system": {
+   "note under the field": [
+    {
+     "en": "Letters and numbers, no signs",
+     "ko": "글자와 숫자만 쓸 수 있어요"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Banner that opens the home page": {
+   "3": {
+    "icon": "chevron-left"
+   }
+  }
+ }
+}

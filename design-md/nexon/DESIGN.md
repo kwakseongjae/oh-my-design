@@ -13,6 +13,20 @@ colors:
   guide-ink: '#222222'
   guide-meta: '#51555d'
   guide-disabled: '#a1a7b5'
+  page-ground: '#f8f9fa'
+  service-ground: '#fafbfc'
+  developer-ground: '#0c1019'
+  update-label: '#2be283'
+  pick-label: '#00dbd3'
+  tester-label: '#02b0ff'
+  developer-chosen: '#2949b1'
+  service-ink: '#17191c'
+  card-text: '#777d8a'
+  date: '#9097a3'
+  developer-ink: '#f0f2fa'
+  card-edge: '#edeff2'
+  notice-line: '#e5e8eb'
+  link: '#0a74ff'
 typography:
   gnb:
     fontSize: 16px
@@ -22,10 +36,12 @@ typography:
     fontSize: 24px
     fontWeight: 400
     use: Portal section heading (h2) set in the NEXON Gothic Bold family, which registers the Lv.1 Gothic Bold cut at weight 400
+    fontFamily: NEXON Gothic Bold
   card-title:
     fontSize: 16px
     fontWeight: 400
     use: Portal game-card title in the NEXON Gothic Bold family
+    fontFamily: NEXON Gothic Bold
   utility:
     fontSize: 14px
     fontWeight: 400
@@ -53,10 +69,60 @@ typography:
     lineHeight: 1.7
     letterSpacing: '-0.16px'
     use: Brand-guide article excerpt in Pretendard, 27.2px line
+  tile-title:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 18px
+    fontFamily: NEXON Gothic Bold
+    use: name of a recommended game
+  page-title-phone:
+    fontSize: 22px
+    fontWeight: 400
+    lineHeight: 22px
+    fontFamily: NEXONLv1GothicOTFBold
+    use: titles on a phone
+  game-name-phone:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 18.06px
+    fontFamily: NEXONLv1GothicOTFBold
+    use: name of a game in a row on a phone
+  notice:
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 22.4px
+    fontFamily: NEXONLv1GothicRegular
+    use: title of a notice on a phone
+  service-title:
+    fontSize: 28px
+    fontWeight: 400
+    lineHeight: 42px
+    fontFamily: __pretendard_a2baf6, __pretendard_Fallback_a2baf6
+    use: titles of the security centre
+  service-card-title:
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 24px
+    fontFamily: __pretendard_a2baf6, __pretendard_Fallback_a2baf6
+    use: title of a card of the security centre
+  service-card-text:
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 24px
+    fontFamily: __pretendard_a2baf6, __pretendard_Fallback_a2baf6
+    use: text of a card of the security centre
+  developer-button:
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 32px
+    letterSpacing: '-0.4px'
+    fontFamily: Noto Sans KR, Pretendard, sans-serif
+    use: words of the long button of the site for developers
 rounded:
   pill: 19px
   badge: 7px
   guide-button: 4px
+  service-card: 5px
 spacing:
   gnb-top: 23
   gnb-x: 23
@@ -79,18 +145,19 @@ components:
     typography: 14px / 400 NEXON Gothic
     hover: 'fg #0077ff on the anchor; the icon span''s own hover value is outside the capture'
     pressed: 'fg #0077ff on the anchor, the same frame as hover'
-    states: 'settled frames: four sibling GNB links (captures 2-5) record the identical #0077ff for hover and pressed; focus is not declared'
     use: 'Portal GNB icon link at home::[data-omd-capture="2"], 22 x 62; its visible glyph is a 22 x 22 span (one records bg #191919), the label text is hidden'
   gnb-pill-link:
     type: button
+    backgroundColor: transparent
     textColor: '#080410'
-    border: '2px #17191d'
+    border: '2px solid #17191d'
     rounded: 19px
-    padding: 7px 18px 0px
     height: 36px
-    typography: 15px / 400 NEXON Gothic Bold
-    states: 'a single element, so sibling agreement is unavailable; its hover and pressed frames both record bg #0077ff, fg #ffffff and a 2px #0077ff border, exact values equal to the blue the four GNB icon links settle on; kept as a recorded frame rather than declared hover or pressed keys'
-    use: Portal GNB outline pill link (three-character label) at home::[data-omd-capture="6"], 85 x 36
+    size: 85px x 36px
+    typography: 15px / 400 / NEXON Gothic Bold
+    hover: 'bg #0077ff, fg #ffffff, border #0077ff'
+    pressed: 'bg #0077ff, fg #ffffff, border #0077ff'
+    use: 'At the right end of the top bar of the portal and the security centre on a desktop: fully round, with a thick near-black edge and near-black words on white. Under the pointer and when pressed it fills with blue and its words turn white; picked with the keyboard, the ring of the browser itself stands around it.'
   gnb-badge:
     type: badge
     backgroundColor: '#0077ff'
@@ -105,12 +172,12 @@ components:
     backgroundColor: '#17191d'
     textColor: '#ffffff'
     rounded: 0px
-    padding: 22px 0px 0px
     height: 60px
-    typography: 15px / 400 NEXON Gothic Bold
-    states: rest only; the bundle holds no state frame for capture 29
-    use: Portal login-box primary link, a 353 x 60 dark block at home::[data-omd-capture="29"]; the green button below it (a.naver-login-btn, 네이버 로그인) is Naver's sign-in and is excluded as a third-party brand element
-    pressed: 'bg #0077ff (:hover + :active)'
+    size: 353px x 60px
+    typography: 15px / 400 / NEXON Gothic Bold
+    hover: 'bg #0077ff'
+    pressed: 'bg #0077ff'
+    use: 'The widest thing in the white box beside the recommended games: near-black and square, with the name of the company and white words. Under the pointer and when pressed it turns blue; picked with the keyboard, the ring of the browser itself stands around it. The green button under it belongs to another company.'
   search-input:
     type: input
     textColor: '#222426'
@@ -133,7 +200,7 @@ components:
     backgroundColor: '#ffffff'
     rounded: 0px
     size: 153px x 342px
-    states: 'hover and pressed frames record box-shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px while other frames record blur values that differ tile to tile (1.3332px to 1.33992px): the collector sampled a shadow transition in flight, so the settled hover is unmeasured and none is declared'
+    states: Seen at rest. A shadow was recorded on its way under the pointer in 2026, not where it comes to rest.
     use: 'Portal featured-game carousel tile (a) at home::[data-omd-capture="16"], eleven tiles; the first (capture 15) carries a 2px #f78029 bottom border'
   guide-arrow-button:
     type: button
@@ -169,6 +236,19 @@ components:
     rounded: 0px
     size: 342px x 521px
     use: 'Brand-guide article card (a) at surface-2::[data-omd-capture="11"], five in a row: a 342 x 342 image over a #51555d 15px / 400 / 15px date, a #000000 18px / 500 / 28.8px title and a 16px / 400 / 27.2px excerpt; the anchor''s own 16px / 400 black equals the body''s inherited text, so no card-level label style is claimed'
+  more-button-dark:
+    type: button
+    backgroundColor: rgba(33, 38, 58, 0.2)
+    textColor: '#ffffff'
+    border: 1px solid rgba(33, 38, 58, 0.4)
+    rounded: 100px
+    height: 63px
+    size: 354px x 63px
+    typography: 16px / 500 / Noto Sans KR
+    hover: 'bg rgba(33, 38, 58, 0.5), border #21263a'
+    pressed: 'bg rgba(33, 38, 58, 0.5), border #21263a, translateY(1px)'
+    focus: 'outline 2px solid #1c7ed6, offset 2px'
+    use: 'Under the list of services on the dark site for developers: a long round button that is hardly lighter than the ground, with white words and an arrow. Under the pointer its ground and edge grow a little stronger; pressed, it also moves down a touch.'
 fonts:
   roles:
     ui: NEXON Gothic
@@ -181,19 +261,18 @@ fonts:
 
 ### Visual Theme & Atmosphere
 
-Nexon (넥슨) is the Korean game company that, in its own brand team's words, was founded in 1994 and went on to serve the world's first internet graphic online game. Thirty years later it describes itself as becoming a global entertainment company built on strong IP, solid development and more than three decades of running online games. The portfolio spans MapleStory, KartRider and its successor KartRider: Drift, Dungeon&Fighter from Neople, Mabinogi from devCAT, V4, Sudden Attack and Blue Archive from Nexon Games, and Mintrocket's Dave the Diver; in 2026 it also took on Korean publishing of Overwatch and saw ARC Raiders win at the D.I.C.E. and BAFTA awards. The company marked its 30th anniversary in 2024 with a commemorative logo from its in-house brand design team, and in May 2026 reopened its computer museum under the Nexon Museum name.
+A plain white and pale grey frame with square corners and near-black type, so that the game art brings all the colour.
 
-The identity is managed from a public brand guide. Its symbol mark is described as a "gate" — a doorway of communication into an imagined world of new fun, the passage through which more players reach satisfying play. The guide pairs a vertical signature for emphasising the visual identity with a horizontal one for the verbal identity, and names **KlavikaNX** as Nexon's exclusive typeface, a paid face licensed only for Nexon works. For Korean text Nexon ships its own families: **NEXON Lv.1 Gothic**, a young, readable body face made for mobile, web and print, and the more mature **NEXON Lv.2 Gothic**, alongside game-born faces such as Bazzi, Football Gothic, MapleStory and Warhaven.
+Nexon makes and runs online games. Its portal opens on one wide piece of game art with a row of tabs over its foot, then shows recommended games as tall white tiles beside a box to sign in, and then every game as a white card: art on top, the name, the kind of game, small round labels and signs for the devices it runs on. Corners are square and nothing lifts off the page. On a phone the same games become rows with the art at the left. The security centre is calmer, with thin-edged white cards on a very pale grey. The site for developers turns everything to a dark navy.
 
-The game portal at nexon.com is deliberately plain so the game art can be loud. Navigation and headings run in NEXON Gothic (the portal's name for Lv.1 Gothic) in near-black `#17191d` on white; dense detail drops to 12px system text in grey `#737881`; corners stay square almost everywhere. One colour does the interactive work: `#0077ff`, the blue that GNB links turn on hover, that fills the outline pill on hover and that carries the notification badge. The brand guide shows the identity side of the same company — KlavikaNX display at 52px, black and white panels, Pretendard for reading.
+- Names and menus are set in a gothic Nexon made for itself; its bold cut stands in for a heavier weight.
+- The near-black button to sign in turns blue under the pointer and when pressed.
+- Small round labels are the brightest things outside the art: green for an update, turquoise for a recommended game, sky blue for a call for testers.
+- The security centre and the developers' site are set in Pretendard, not in the gothic of the portal.
 
-**Key Characteristics:**
-- White canvas, near-black `#17191d` navigation and headings in NEXON Gothic
-- A single interaction blue, `#0077ff`, on hover states and the notification badge
-- Dense 12px system text in `#737881` for the portal's detail and legal lines
-- Square geometry: 330 of 336 captured radii are 0px; the 19px outline pill is the exception
-- Game art supplies the colour; the chrome stays grey
-- KlavikaNX as the exclusive identity typeface, NEXON Lv.1 and Lv.2 Gothic for Korean text
+This is our reading of the screens, not the company's own words.
+
+Read signed out on 2 January 2027: on a desktop the portal, the security centre and the site for developers; on a phone the list of games, the notices and the search for PC rooms. Pages behind the sign-in were not read, and nothing was typed or sent. Game art, names of games and headlines of events that stood on the pages are left out.
 
 ### Primary tasks
 
@@ -230,6 +309,34 @@ The company today is a group: Nexon Games, Neople (creator of Dungeon&Fighter), 
 **김도윤, 41, 대전.** Follows Nexon's company news and affiliates; the calm, factual company pages are what he reads.
 
 ## Colors
+
+### By role
+
+**Grounds**
+- `canvas` (`#ffffff`): cards, tiles, bars and the pages of the phone
+- `page-ground` (`#f8f9fa`): ground of the portal on a desktop
+- `service-ground` (`#fafbfc`): ground of the security centre
+- `developer-ground` (`#0c1019`): ground of the site for developers
+- `update-label` (`#2be283`): label of a game that was updated
+- `pick-label` (`#00dbd3`): label of a recommended game
+- `tester-label` (`#02b0ff`): label of a game that looks for testers
+- `developer-chosen` (`#2949b1`): the chosen game in the filter of the site for developers
+
+**Text**
+- `ink` (`#17191d`): names, menus, and the ground of the button to sign in
+- `helper` (`#9fa1a7`): kind of a game, places of a menu that are not open
+- `service-ink` (`#17191c`): titles of the cards of the security centre
+- `card-text` (`#777d8a`): text of these cards
+- `date` (`#9097a3`): days beside a notice of the security centre, words in an empty field of the search for PC rooms
+- `developer-ink` (`#f0f2fa`): names on the site for developers
+
+**Lines**
+- `card-edge` (`#edeff2`): edges of the cards and lists of the security centre
+- `notice-line` (`#e5e8eb`): lines between the notices on a phone
+
+**Accents**
+- `primary` (`#0077ff`): the button to sign in under the pointer, words that mark an event, the tab of the opening art that is shown
+- `link` (`#0a74ff`): links of the security centre and kinds on the site for developers
 
 ### Portal (captured on nexon.com)
 - **Interaction Blue** (`#0077ff`): the hover and pressed colour of the GNB icon links, the hover fill of the GNB outline pill and the fill of the notification badge. No captured page names it as a CI colour; it is the portal's working accent.
@@ -281,6 +388,19 @@ The company today is a group: Nexon Games, Neople (creator of Dungeon&Fighter), 
 
 ## Layout
 
+### Columns and margins
+
+- www.nexon.com/Home/Game, 1440 wide: content 1280px; 80px from the edge; pictures covered 34% of the page when it was read
+- mobile.nexon.com/game/main, 390 wide: content 358px; 16px from the edge; pictures covered 27% of the page when it was read
+- mobile.nexon.com/notice/list, 390 wide: content 358px; 16px from the edge; pictures covered 0% of the page when it was read
+- security-center.nexon.com, 1440 wide: content 900px; 270px from the edge; 60px between blocks; pictures covered 2% of the page when it was read
+- pcbang.nexon.com/search, 390 wide: content 370px; 10px from the edge; pictures covered 31% of the page when it was read
+- openapi.nexon.com, 1440 wide: content 1198px; 121px from the edge; pictures covered 87% of the page when it was read
+
+### Pictures
+
+- Drawing, in Recommended game; Game card of the portal; Game in the list, phone: Art of the games themselves, from bright cartoons to dark paintings, cut square and laid edge to edge.
+
 ### Spacing
 - The GNB row is 62px; menu links pad 23px 23px 21px, the outline pill 7px 18px 0px.
 - The login box is 353px wide with a 60px dark action.
@@ -296,7 +416,7 @@ The company today is a group: Nexon Games, Neople (creator of Dungeon&Fighter), 
 
 ### Responsive Behavior
 
-Both surfaces were captured at a 1440 x 900 desktop viewport. No breakpoint behaviour was measured, so none is specified here. The measured interactive sizes are the 62px GNB row, the 36px outline pill, the 44px search field and the 60px login-box action.
+Pages were read at 1440px and at 390px; where a layout turns from one into the other was not measured. On a phone the portal has its own address, `mobile.nexon.com`, and shows the games as rows instead of cards. The measured interactive sizes on a desktop are the 62px GNB row, the 36px outline pill, the 44px search field and the 60px login-box action.
 
 ## Elevation & Depth
 
@@ -313,6 +433,133 @@ Neither surface carries a resting shadow in the capture. The carousel tiles do a
 The evidence collector records colours, sizes and state endpoints, not transition or animation properties, so no duration or easing is declared for Nexon here. The one motion the capture proves exists is the carousel tile's hover shadow, whose in-flight frames were recorded; its settled value, duration and curve were not. Keep interaction feedback on the `#0077ff` endpoint and collapse motion to instant under `prefers-reduced-motion: reduce`.
 
 ## Components
+
+### How the parts below are written
+
+Each list is one part from the outside in: a row or a column with its padding and gaps, the pictures, and the texts by step and colour name. A word in quotation marks stands on the screen; a word in round brackets says what stands there. "3 ×" in front of a line means the same thing three times, one after another, with all that is in it; words in quotation marks that are parted by " | " are said in turn, one each time.
+
+### Top bar, phone
+
+Stays at the top on a phone: a menu sign, the name of the company in the middle and a sign to sign in, over a thin grey line. On a desktop the menu stands at the left with its word beside it, and signs for gifts, notices and PC rooms and an outlined round button come after the name.
+
+- part: 390px × 56px · fill canvas
+  - box: full × 56px · content in the middle · gap 93px · row · line 0 | 0 | 1px solid #e4e7ea | 0
+    - box: 48px × 48px · content in the middle · row
+      - icon (menu, regular): 18px × 16px · service-ink
+    - logo (wordmark): 98px × 15px
+    - box: 48px × 48px · content in the middle · row
+      - icon (log-in, bold): 18px × 18px · service-ink
+
+### Recommended game
+
+One of the tall white tiles that slide sideways near the top of the portal on a desktop: art on the upper half, a small round label and the name on up to two lines, and white space below. Corners are square. 3 stand beside each other.
+
+- part: 161px × 342px · pad 0px 8px 0px 0px · row
+  - box: 153px × 342px · pad 0px 0px 92.5px · gap 16px · fill canvas
+    - picture (drawing: painted portrait, tall, by the company): full × 192px
+    - box: 32px × 16px · fill pick-label · corner round · set in 12px 109px
+      - text (label): 10px/700 line 16px · canvas · centre
+    - text (name of the game): tile-title · ink · set in 12px 12px · 7.5px after the one before
+
+### Game card of the portal
+
+Every game of the portal on a desktop, four in a row: art on top, then the name with a sign that plays a film, the kind of game in grey, a small round label when there is news, and signs for the devices at the right. White, square and flat. 24px apart.
+
+- part: 302px × 320px · pad 0px 0px 17px · gap 24px · fill canvas
+  - picture (drawing: bright cartoon game art, wide, by the company): full × 200px
+  - row: pushed apart · set in 20px 22px
+    - text (name of the game): card-title · ink
+    - icon (own shape): 16px × 12px · #737881
+  - text (kind of game): 12px/400 track -0.3px · helper · set in 20px · 8px after the one before
+  - row: pushed apart · set in 20px 20px · 20px after the one before
+    - box: 47px × 16px · content in the middle · row · fill update-label · line 1px solid update-label · corner round
+      - text (news): 10px/400 line 12px · canvas
+    - icon (monitor, bold): 20px × 18px · #c4c9d4
+
+### Chosen tag
+
+The first of a row of tags above the games on a desktop, each a word after a number sign. The chosen one is a near-black round chip with white words; the others are plain grey words. 15 stand beside each other, 16px apart.
+
+- part: 48px × 21px · pad 2px 0px 4px · content in the middle · row · fill ink · line 1px solid ink · corner round
+  - text "#전체": 12px/400 track -0.3px · canvas
+
+### Button to sign in
+
+The widest thing in the white box beside the recommended games: near-black and square, with the name of the company and white words. Under the pointer and when pressed it turns blue; picked with the keyboard, the ring of the browser itself stands around it. The green button under it belongs to another company.
+
+- part: 353px × 60px · pad 22px 0px 20px · content in the middle · row · fill ink
+  - logo (wordmark): 66px × 11px
+  - text "ID 로그인": 15px/400 · canvas
+
+### Game in the list, phone
+
+On a phone a game is a row: art at the left, the name, signs for the devices with the kind of game, a small round label when there is news, and a sign that plays a film at the upper right.
+
+- part: 358px × 113px · pad 0px 4px 20px 0px · gap 13px · pushed apart after 2 · row
+  - picture (drawing: painted game art, wide, by the company): 140px × 93px
+  - column: gap 7px
+    - text (name of the game): game-name-phone · ink
+    - row: gap 8px
+      - icon (monitor, bold): 13px × 12px · #c4c9d4
+      - text (kind of game): 12px/400 line 12px · helper
+    - box: 48.8px × 16px · content in the middle · row · fill update-label · corner round · 33px after the one before
+      - text (news): 10px/400 line 11px · canvas
+  - icon (own shape): 16px × 12px · #737881
+
+### Notice, phone
+
+A notice on a phone takes the full width over a thin line: its title on one line, and under it its kind in square brackets at the left and the day at the right, both small and grey.
+
+- part: 390px × 79.4px · pad 15.8px 16px 17.5px · gap 10px · line 1px solid notice-line | 0 | 0 | 0
+  - text (title of the notice): notice · ink
+  - row: full · pushed apart
+    - text (kind of notice): 12px/400 line 12px · helper
+    - text (day): 12px/400 line 12px · helper
+
+### Button under the notices, phone
+
+Stands in the middle under the notices on a phone: square, with a thick grey edge and grey words, and no fill. Pressed it looks the same; picked with the keyboard, the ring of the browser itself stands around it.
+
+- part: 104px × 40px · pad 11.5px 0px 12.5px · line 2px solid helper
+  - text "더 보기": 14px/400 · helper · centre
+
+### Menu of the account pages
+
+A second white row under the top bar of the security centre on a desktop: six places in the middle, grey, the open one bold and near-black over a thick line.
+
+- part: 1440px × 55px · pad left 468.1px · gap 36px · row · fill canvas · line 0 | 0 | 1px solid #e6e6e6 | 0
+  - 4 × text "공지사항 | 이벤트 | 내정보 | MY결제": 16px/400 · helper
+  - box: 60.4px × 55px · pad 18px 0px 19px · line 0 | 0 | 2px solid ink | 0
+    - text "보안센터": 16px/700 · ink · centre
+  - text "고객센터": 16px/400 · helper
+
+### Service of the security centre
+
+Three stand side by side on a desktop: a white card with a thin pale edge and corners that are hardly round, a bold title and grey text on up to three lines, with white space left below. 3 stand beside each other.
+
+- part: 296px × 200px · pad 26.4px 31.1px 85.1px · gap 17px · fill canvas · line 1px solid card-edge · corner 5px
+  - text (name of the service): service-card-title · service-ink
+  - text (what it does): service-card-text · card-text · 2 lines
+
+### Outlined pill of the top bar
+
+At the right end of the top bar of the portal and the security centre on a desktop: fully round, with a thick near-black edge and near-black words on white. Under the pointer and when pressed it fills with blue and its words turn white; picked with the keyboard, the ring of the browser itself stands around it.
+
+- part: 85px × 36px · pad 9px 18px · line 2px solid ink · corner round
+  - text "로그인": 15px/400 · #080410 · centre
+
+### Long button of the site for developers
+
+Under the list of services on the dark site for developers: a long round button that is hardly lighter than the ground, with white words and an arrow. Under the pointer its ground and edge grow a little stronger; pressed, it also moves down a touch.
+
+- part: 354px × 63px · pad 0px 130.6px 0px 125.6px · gap 14px · row · fill rgba(33, 38, 58, 0.2) · line 1px solid rgba(33, 38, 58, 0.4) · corner round
+  - text "View More": developer-button · canvas
+  - icon (chevron-down, bold): 9px × 5.5px · canvas
+
+### Main button and field
+
+- Button "ID 로그인", the near-black button to sign in, 353 × 60px, desktop: hover: fill primary; pressed: fill primary; focus: the browser's own ring.
+- Field "게임명 검색", the search for a game above the list, 302 × 44px, desktop: hover: line #c7c8cc at the foot; focus: line #c7c8cc at the foot, the browser's own ring.
 
 ### Navigation
 
@@ -404,28 +651,21 @@ The evidence collector records colours, sizes and state endpoints, not transitio
 - Title: `#000000`, 18px Pretendard, weight 500
 
 ### State evidence
-Only the GNB icon links carry declared hover and pressed values: four siblings settle on the identical `#0077ff`. The outline pill and the guide's enabled arrow are single elements, so their hover frames are recorded but not declared. The carousel tiles' hover was caught mid-transition and is unmeasured. No focus value is declared.
 
----
-
-**Verified:** 2026-09-30 (deterministic evidence capture of the game portal and the brand guide, reconciled with the brand guide's identity and typeface pages and the company site)
-**Tier 1 sources:** https://www.nexon.com/Home/Game, https://brand.nexon.com/ko, https://brand.nexon.com/ko/ci-brand-guidelines/primary-identity, https://brand.nexon.com/ko/ci-brand-guidelines/typeface, https://company.nexon.com/ko/company
-**Tier 2 sources:** getdesign.md/nexon returned a page with no Nexon content; styles.refero.design search for "nexon" returned no usable result
-**Conflicts unresolved:** none
-
+Four GNB icon links settled on the identical `#0077ff` in 2026. On 2 January 2027 the outlined pill and the login-box action were read under the pointer, pressed and in keyboard focus, and carry what was read. The guide's enabled arrow is a single element whose hover frame is recorded but not declared. The carousel tiles' hover was caught on its way and is unmeasured.
 ### States
 
 | State | Treatment (observed) |
 |---|---|
 | Hover — GNB icon link | anchor colour `#0077ff` (four siblings agree) |
 | Pressed — GNB icon link | anchor colour `#0077ff` |
-| Hover frame — GNB outline pill | fill `#0077ff`, text `#ffffff`, border 2px `#0077ff` (single element; recorded) |
+| Hover and pressed — GNB outline pill | fill `#0077ff`, text `#ffffff`, border 2px `#0077ff` (read on 2 January 2027) |
 | Hover frame — guide arrow | fill `#ffffff`, border 1px `#222222` (single element; recorded) |
 | Disabled — guide arrow | fill `#a1a7b5`, icon `#adb5bd` |
 | Hover — carousel tile | caught mid-transition; unmeasured |
 | Open — guide family-site select | 250 x 298 dropdown on `#000000`, 1px `#e9ecef` border |
 
-Focus is not declared from the capture. Loading, empty and error states did not occur on these public pages and are not specified.
+Read on a desktop on 2 January 2027: the login-box action and the outlined pill of the top bar turn blue under the pointer as well as when pressed, and the line under the search field turns a little darker. Picked with the keyboard, all three show the ring of the browser. Loading, empty and error states did not occur on these public pages and are not specified.
 
 Live state probe, 2026-10-16 (`https://www.nexon.com/Home/Game`), `login-box-action`: pressed — bg #0077ff.
 

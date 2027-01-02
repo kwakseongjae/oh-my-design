@@ -1,0 +1,279 @@
+{
+ "read": "2027-01-02",
+ "opening": "First screen",
+ "colors": {
+  "canvas": "화면과 카드의 바탕, 첫 화면의 채운 버튼",
+  "primary": "채운 버튼, 언론 소식 구역, 추천 강의의 라벨",
+  "rgba(102, 113, 126, 0.04)": "요금표의 머리, 첫 화면 고객 사례 카드",
+  "surface-soft": "고객 사례 첫 카드의 아래쪽",
+  "rgba(133, 103, 254, 0.08)": "지금 보는 쪽 번호의 바탕",
+  "success-tint": "푸터 메뉴의 작은 라벨 바탕",
+  "ink": "대부분의 글자",
+  "slate": "카드와 요금제의 제목, 고르지 않은 탭",
+  "muted": "제목 아래의 글, 덧붙인 글, 주소",
+  "rgba(25, 31, 40, 0.38)": "요금의 작은 글, 푸터의 묶음 이름",
+  "rgba(0, 0, 0, 0.54)": "전환 단추에서 고르지 않은 자리",
+  "hairline": "카드의 테두리, 줄 사이의 선",
+  "control-edge": "테두리만 있는 버튼과 입력칸의 테두리",
+  "accent": "고른 탭, 요금제 이름, 요금표에서 누르는 글자",
+  "tile-magenta": "업무 도우미 제품의 타일",
+  "tile-blue": "시험 제품의 타일",
+  "tile-sky": "첫 화면 클라우드 제품의 타일",
+  "success-deep": "푸터 메뉴의 작은 라벨 글자",
+  "discount": "요금표의 할인율",
+  "required": "꼭 채워야 하는 칸 옆의 별표"
+ },
+ "type": {
+  "hero": "데스크톱 첫 화면에서 큰 글의 가는 부분",
+  "hero-strong": "그 줄에서 더 굵은 낱말",
+  "section": "데스크톱에서 구역의 제목과 큰 숫자",
+  "page-title-phone": "휴대폰에서 화면의 제목",
+  "card-name": "테두리 카드 둘의 머리에 적는 이름",
+  "product-line": "제품 옆의 두 줄, 요금제 이름",
+  "product-line-phone": "휴대폰에서 같은 두 줄",
+  "plan-name": "요금표의 장비 이름",
+  "plan-text": "요금제의 글",
+  "story-title": "휴대폰 고객 사례의 제목",
+  "body": "화면의 글, 요금표의 칸",
+  "button-large": "큰 버튼",
+  "button": "버튼과 상단 바의 메뉴",
+  "tab": "요금 화면과 라이브러리의 탭",
+  "small": "기사 제목 아래의 글, 요금제의 짧은 안내",
+  "course-title": "강의 제목, 쪽 번호",
+  "table-note": "장비의 코드, 할인하기 전 가격",
+  "discount": "할인율",
+  "course-label": "강의에 붙는 라벨",
+  "course-note": "강의의 수준, 길이, 언어"
+ },
+ "parts": {
+  "Top bar": {
+   "title": "상단 바",
+   "use": "데스크톱 화면의 맨 위입니다. 로고와 메뉴 다섯이 있고 그중 셋은 화살표로 펼칩니다. 오른쪽에는 언어 기호, 테두리 버튼, 검정에 가까운 버튼, 로그인 글자가 있습니다. 휴대폰에서는 로고와 메뉴 기호만 남습니다.",
+   "on": "canvas"
+  },
+  "First screen": {
+   "title": "첫 화면",
+   "use": "상단 바 아래의 띠입니다. 보라에서 파랑으로 이어지는 바탕에 가늘고 옅은 물결이 지나갑니다. 가운데에 크고 가는 흰 글이 한 줄 있고, 그중 한 낱말만 더 굵게 옅은 칸 안에 있습니다. 그 아래에 흰 버튼과 테두리 버튼이 나란히 놓입니다.",
+   "on": "canvas"
+  },
+  "Card of a field of business": {
+   "title": "사업 분야 카드",
+   "use": "첫 화면 위쪽에 둘이 나란히 놓이는 카드입니다. 이름과 회색 글 두 줄이 있고, 비스듬히 누운 타일 그림이 카드 아래쪽을 채웁니다.",
+   "on": "#efefff"
+  },
+  "Product on the home page, phone": {
+   "title": "첫 화면의 제품, 휴대폰",
+   "use": "제품마다 화면 너비를 다 쓰는 띠 하나를 두고 얇은 선으로 끝맺습니다. 색 타일에 얹은 흰 기호와 이름, 굵은 글 두 줄, 화살표가 붙은 누르는 글자, 아래가 잘린 제품 그림이 차례로 놓입니다. 바탕에는 타일의 색이 아주 옅게 깔립니다. 데스크톱에서는 그림이 오른쪽에 옵니다.",
+   "on": "canvas"
+  },
+  "Course in the library, phone": {
+   "title": "라이브러리의 강의, 휴대폰",
+   "use": "휴대폰에서 둘씩 나란히 놓이고 테두리가 없습니다. 강의 제목이 그림 안에 적힌 연보라 표지, 추천 강의에는 별이 붙은 검정에 가까운 라벨과 때로는 들은 사람 수, 두 줄까지의 제목, 수준과 길이와 언어를 적은 회색 줄이 차례로 있습니다.",
+   "on": "canvas"
+  },
+  "Page numbers, phone": {
+   "title": "쪽 번호, 휴대폰",
+   "use": "휴대폰에서 강의 목록과 고객 사례 아래에 있습니다. 화살표 둘 사이에 번호 다섯과 점 셋, 마지막 번호가 놓입니다. 지금 보는 번호는 옅은 보라 원 위에 있고, 더 갈 곳이 없는 화살표는 흐립니다.",
+   "on": "canvas"
+  },
+  "Customer story, phone": {
+   "title": "고객 사례, 휴대폰",
+   "use": "휴대폰에서 위아래로 하나씩 놓입니다. 모서리가 둥근 그림은 반쯤은 옅은 한 가지 색, 반쯤은 사진이고 그 안에 글과 고객의 표시가 들어 있습니다. 그 아래에 제품 이름을 회색으로, 제목을 두 줄까지 적습니다.",
+   "on": "canvas"
+  },
+  "Large button": {
+   "title": "큰 버튼",
+   "use": "검정에 가까운 바탕에 굵은 흰 글자입니다. 휴대폰의 문의 화면 아래에서는 너비를 다 쓰고, 첫 화면 맨 아래에서는 같은 모양의 흰 버튼이 놓입니다. 휴대폰에서 누르면 짙은 회색이 됩니다.",
+   "on": "canvas"
+  },
+  "Outlined button of the top bar": {
+   "title": "상단 바의 테두리 버튼",
+   "use": "상단 바 오른쪽에서 채운 버튼 옆에 놓입니다. 바탕을 칠하지 않고 얇은 회색 테두리와 검정에 가까운 글자만 씁니다.",
+   "on": "canvas"
+  },
+  "Tabs of the price page": {
+   "title": "요금 화면의 탭",
+   "use": "데스크톱 요금 화면의 제목 아래에 놓인 클라우드 제품 둘입니다. 고른 것은 보라, 다른 것은 짙은 회색이고 밑줄은 없습니다.",
+   "on": "canvas"
+  },
+  "Plan with a coloured foot": {
+   "title": "아래에 색 띠가 있는 요금제",
+   "use": "데스크톱에서 셋이 나란히 놓이는 요금제입니다. 보라로 쓴 이름, 한 줄 설명, 체크를 붙인 내용이 있습니다. 이 카드는 아래에 보라에서 파랑으로 이어지는 띠를 두고 흰 글을 한 줄 더 적습니다.",
+   "on": "canvas"
+  },
+  "Row of the price table": {
+   "title": "요금표의 줄",
+   "use": "데스크톱에서 장비 하나가 한 줄을 씁니다. 회색 코드 아래에 이름, 크기 세 칸, 할인율과 줄을 그은 이전 가격을 위에 적은 가격 두 칸, 물어보는 보라 글자가 놓입니다. 얇은 선으로 줄을 끝맺습니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "first words": "앞말",
+  "word in the box": "칸 안의 낱말",
+  "last words": "끝말",
+  "name of the field": "분야 이름",
+  "what it covers": "하는 일",
+  "name of the product": "제품 이름",
+  "what it is for": "쓰임",
+  "label": "라벨",
+  "course title": "강의 제목",
+  "level, length, language": "초급 • 3시간 • 한국어",
+  "people": "150+",
+  "page one is on": "5",
+  "page": "6",
+  "last page": "20",
+  "product": "제품",
+  "story title": "사례 제목",
+  "name of the plan": "요금제 이름",
+  "in one line": "한 줄 설명",
+  "what it offers": "내용",
+  "line on the foot": "띠의 글",
+  "code": "A1-0024",
+  "name of the machine": "장비 이름",
+  "memory of the cards": "24GB",
+  "cores": "8vCore",
+  "memory": "64GiB",
+  "price before": "₩1,500",
+  "price": "₩900/시간",
+  "second price before": "₩1,500",
+  "second price": "₩975/시간",
+  "first discount": "40%",
+  "second discount": "35%"
+ },
+ "samples": {
+  "First screen": {
+   "first words": [
+    {
+     "en": "Learn, build,",
+     "ko": "배움도 일도,"
+    }
+   ],
+   "word in the box": [
+    {
+     "en": "one place",
+     "ko": "한곳에서"
+    }
+   ],
+   "last words": [
+    {
+     "en": "to begin",
+     "ko": "시작해요"
+    }
+   ]
+  },
+  "Card of a field of business": {
+   "name of the field": [
+    {
+     "en": "Learning",
+     "ko": "배움"
+    }
+   ],
+   "what it covers": [
+    {
+     "en": "Courses, practice and tests, from the first lesson to the work itself",
+     "ko": "첫 수업부터 실제 업무까지, 배우고 연습하고 확인하는 과정을 한곳에 모았습니다."
+    }
+   ]
+  },
+  "Product on the home page, phone": {
+   "name of the product": [
+    {
+     "en": "Note helper",
+     "ko": "필기 도우미"
+    }
+   ],
+   "what it is for": [
+    {
+     "en": "A helper that sums up what the class went through",
+     "ko": "수업에서 다룬 내용을 정리해 주는 도우미"
+    }
+   ]
+  },
+  "Course in the library, phone": {
+   "label": [
+    {
+     "en": "Pick",
+     "ko": "추천"
+    }
+   ],
+   "people": [
+    {
+     "en": "120+",
+     "ko": "120+"
+    }
+   ],
+   "course title": [
+    {
+     "en": "Plan a whole lesson with a chat helper",
+     "ko": "대화형 도우미와 함께 처음 세워 보는 수업 계획"
+    }
+   ],
+   "level, length, language": [
+    {
+     "en": "Basic • 3 hours • Korean",
+     "ko": "기초 • 3시간 • 한국어"
+    }
+   ]
+  },
+  "Page numbers, phone": {
+   "page": [
+    {
+     "en": "6",
+     "ko": "6"
+    },
+    {
+     "en": "7",
+     "ko": "7"
+    },
+    {
+     "en": "8",
+     "ko": "8"
+    },
+    {
+     "en": "9",
+     "ko": "9"
+    }
+   ]
+  },
+  "Customer story, phone": {
+   "product": [
+    {
+     "en": "Class tool",
+     "ko": "수업 도구"
+    }
+   ],
+   "story title": [
+    {
+     "en": "How one school put its first coding club together",
+     "ko": "동아리 첫 학기, 아이들과 함께 만든 작은 앱 이야기"
+    }
+   ]
+  },
+  "Plan with a coloured foot": {
+   "name of the plan": [
+    {
+     "en": "Term",
+     "ko": "기간제"
+    }
+   ],
+   "in one line": [
+    {
+     "en": "One room for the whole term",
+     "ko": "한 학기 동안 쓰는 실습실"
+    }
+   ],
+   "what it offers": [
+    {
+     "en": "The same seats every week",
+     "ko": "매주 같은 자리로 준비"
+    }
+   ],
+   "line on the foot": [
+    {
+     "en": "For classes that meet often",
+     "ko": "자주 모이는 수업에 알맞아요"
+    }
+   ]
+  }
+ }
+}
