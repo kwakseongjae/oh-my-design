@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseFragment } from "parse5";
 import { drawPart, type PartLook } from "@/lib/parts/draw";
-import { hasOwnSizes, partText, rolesOf, standInsOf } from "./record";
+import { drawnOf, hasOwnSizes, partText, rolesOf, standInsOf } from "./record";
 
 const look: PartLook = { brand: "x", colors: { brand: "#0a7f3f" }, typography: { body: { fontSize: "14px", lineHeight: "20px", fontWeight: 400, fontFamily: "sans-serif" } }, face: "sans-serif", ko: true, logo: {}, slots: { author: "글쓴이" } };
 const draw = (line: string, more: Partial<PartLook> = {}, root = "part: 300px × 200px") => drawPart({ name: "Card", about: "", inside: `- ${root}\n  - ${line}` }, { ...look, ...more });
@@ -30,6 +30,11 @@ describe("a part that somebody else wrote", () => {
   });
 });
 
+it("is set in the weight that the file's face is named after, though the page has put another face in its place", () => {
+  const components = '### Card\n\nA card.\n\n- part: 100px × 40px\n  - text "Go": title · #000000', words = { read: "2027-01-02", colors: {}, type: {}, parts: { Card: { title: "카드", use: "카드입니다." } }, slots: {} };
+  const html = (fontFamily: string) => drawnOf({ id: "x", brand: "X", components, colors: {}, typography: { title: { fontSize: "18px", fontWeight: 400, fontFamily } }, words, ko: true, logo: {}, faces: { of: () => "var(--stand-in)", other: "sans-serif" }, standIns: new Map() })[0].html;
+  expect(html("Made Gothic Bold")).toContain("font:700 18px/normal var(--stand-in)"); expect(html("Made Gothic")).toContain("font:400 18px/normal var(--stand-in)");
+});
 describe("what a person copies of a part", () => {
   const typography = { title: { fontSize: "22px", lineHeight: "30px", fontWeight: 700, fontFamily: 'SamsungOneKorean, "Red Hat Display", Asta Sans, sans-serif' } };
   it("names every stand-in as one, with the script it is chosen for", () => {

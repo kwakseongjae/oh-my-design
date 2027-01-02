@@ -59,7 +59,7 @@ export const hasOwnSizes = (inside: string) => /^\s*- (?:\d+ × )?text .*?: [\d.
 
 /** Every part of the file, drawn from its text alone. */
 export function drawnOf({ id, brand, components, colors, typography, words, ko, logo, faces, standIns }: { id: string; brand: string; components: string; colors: Map_; typography: Map_; words: PartWords; ko: boolean; logo: PartLook["logo"]; /** The faces that a step, and a text without one, are set in here. */ faces: { of: (step: string) => string; other: string }; standIns: ReadonlyMap<string, string> }): DrawnPart[] {
-  const set = Object.fromEntries(Object.entries(typography).map(([name, t]) => [name, t && typeof t === "object" ? { ...t, fontFamily: faces.of(name) } : t]));
+  const set = Object.fromEntries(Object.entries(typography).map(([name, t]) => [name, t && typeof t === "object" ? { ...t, filedAs: (t as Map_).fontFamily, fontFamily: faces.of(name) } : t]));
   return partsOf(components).flatMap((part) => {
     const said = words.parts[part.name], drawn = drawPart(part, { brand: id, colors, typography: set, face: faces.other, logo, ko, slots: words.slots, samples: words.samples?.[part.name], ours: words.ours?.[part.name] });
     if (!said || !drawn) return [];

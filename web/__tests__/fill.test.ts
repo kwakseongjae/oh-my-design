@@ -468,6 +468,9 @@ describe("icons and pictures", () => {
     const { html } = draw(["- box: 60px × 34px · pad 8px 16px 9px · line 1px solid brand · corner round · shadow 0px 2px 4px 0px brand", "- box: 60px × 34px · line 0 | 0 | 2px solid rgba(0, 0, 0, 0.1) | 0"]);
     expect(html).toContain("outline:1px solid #0a7f3f;outline-offset:-1px;box-shadow:0px 2px 4px 0px brand"); expect(html).toContain("box-shadow:inset 0 -2px 0 0 rgba(0, 0, 0, 0.1)"); expect(draw(["- icon (own shape): 8px × 5px · brand"])).toMatchObject({ html: expect.not.stringContaining("#0a7f3f"), without: ["a sign of its own shape, 8px × 5px"] });
   });
+  it("sets our word for drawn letters in as much of their place as it is given", () => {
+    const size = (more: object) => +/font:700 ([\d.]+)px/.exec(draw(["- picture (drawing: event name in lettering, wide, by the company): 290px × 180px"], { ours: { 1: { word: { ko: "밤의 성채", en: "Night Keep" }, ...more } } }).html)![1]; expect(size({ room: 0.6 })).toBeCloseTo(size({}) * 0.6, 0);
+  });
   it("draws a face that is filed by itself for one weight in that weight, and makes the face itself no bolder", () => {
     const show = (fontFamily: string, fontWeight = 400) => /<span style="([^"]*)"/.exec(draw(['- text "Go": title'], { typography: { title: { fontFamily, fontSize: "20px", fontWeight, lineHeight: "24px" } } }).html)![1]; expect(show("NEXON Gothic Bold, Pretendard")).toMatch(/font:700 20px\/24px [^;]*;font-synthesis-weight:none/); expect(show("Made Extra Bold")).toContain("font:800 "); expect(show("Made-Light")).toContain("font:300 ");
     for (const [family, weight] of [["NEXON Gothic, Pretendard", 400], ["Helvetica Now Display Medium", 500], ["Made Head Office, Made Bold", 400]] as const) { expect(show(family, weight)).toContain(`font:${weight} `); expect(show(family, weight)).not.toContain("synthesis"); }
