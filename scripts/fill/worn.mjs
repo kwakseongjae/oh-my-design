@@ -62,9 +62,10 @@ export function settle(before, c) {
   }
   return { problems, fm, lines, gone };
 }
-/** The section of the record, in the place of an earlier one of the same day. */
+/** The section of the record. Of an earlier one of the same day every line stays that nothing new is said of: why a name went is said only once. */
 export function withFaces(record, lines, day, read) {
-  const text = [SECTION(day), "", `The sweeps of ${read} say which faces a page had loaded, not which of them a text was set in. Each page below was opened once more on ${day}, in headless Chrome that says so, signed out, nothing pressed or sent, and the browser was asked in which font it had drawn these very letters. Only the face of each text, with its size and weight, was read from it. A space counts as a glyph.`, "", ...lines, ""].join("\n"), parts = record.split(/^(?=## )/m), at = parts.findIndex((p) => p.startsWith(`${SECTION(day)}\n`)); if (at < 0) parts.push(`\n${text}`); else parts[at] = `${text}\n`; return `${parts.join("").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;
+  const parts = record.split(/^(?=## )/m), at = parts.findIndex((p) => p.startsWith(`${SECTION(day)}\n`)), of = (line) => /^- `([^`]+)`/.exec(line)?.[1], had = at < 0 ? [] : parts[at].split("\n").filter(of), all = [...had.map((l) => lines.find((n) => of(n) === of(l)) ?? l), ...lines.filter((n) => !had.some((l) => of(l) === of(n)))];
+  const text = [SECTION(day), "", `The sweeps of ${read} say which faces a page had loaded, not which of them a text was set in. Each page below was opened once more on ${day}, in headless Chrome that says so, signed out, nothing pressed or sent, and the browser was asked in which font it had drawn these very letters. Only the face of each text, with its size and weight, was read from it. A space counts as a glyph.`, "", ...all, ""].join("\n"); if (at < 0) parts.push(`\n${text}`); else parts[at] = `${text}\n`; return `${parts.join("").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;
 }
 function settleIn(home, write) {
   const { id } = JSON.parse(readFileSync(join(home, "plan.sweep.json"), "utf8")), dir = join(WEB, "references", id), file = join(dir, "DESIGN.md"), now = readFileSync(file, "utf8"), before = sourceOf(id), c = compile(home, parseV3(now).frontmatter), { problems, fm, lines, gone } = settle(before, c), text = textOf({ fm, body: before.body }), made = renderReference(dir, text);
