@@ -1,0 +1,206 @@
+{
+ "read": "2027-01-02",
+ "colors": {
+  "canvas": "첫 화면의 판과 바, 대부분의 바탕",
+  "panel-ground": "첫 화면 위쪽과 이벤트 화면에서 판 뒤의 바탕, 고르지 않은 칩, 글 목록 아래의 회색 버튼",
+  "surface-strong": "머니스토리 아래쪽의 바탕, 판과 줄의 테두리",
+  "surface": "이벤트 화면의 판 안에 놓인 줄",
+  "green-tint": "첫 화면 포인트 판의 타일 둘, 새 이벤트 라벨",
+  "chip-chosen": "머니스토리에서 고른 칩",
+  "app-black": "앱을 여는 버튼",
+  "ink": "제목과 이름",
+  "body": "아래쪽 바의 글자, 초록으로 시작하는 이름의 나머지",
+  "muted": "제목 아래의 글, 바로가기의 글자",
+  "subtle": "목록에서 서비스에 든 것, 빈 검색칸의 글",
+  "nav-idle": "결제 화면 가이드의 빈 입력칸에 적힌 글",
+  "field-edge": "결제 화면 가이드에서 평소 입력칸의 테두리, 이벤트 화면 필터의 테두리",
+  "pay-green": "이벤트 화면에서 검은 글자를 얹은 라벨, 앱을 여는 검은 버튼의 글자",
+  "home-green": "첫 화면에서 누르는 글자, 이벤트 화면 순위의 앞자리",
+  "primary": "광고주 사이트의 채운 버튼과 테두리 버튼, 개발자센터에서 지금 보는 자리",
+  "error-text": "결제 화면 가이드에서 잘못 적은 입력칸의 테두리와 그 아래 글"
+ },
+ "type": {
+  "panel-title": "판과 구역의 제목, 글의 제목",
+  "card-title": "판 안에 놓인 카드의 제목",
+  "card-text": "그 카드의 글",
+  "row-text": "첫 화면의 줄과 버튼",
+  "row-strong": "줄의 이름, 앱으로 가는 줄",
+  "small-strong": "전체 서비스 목록의 이름, 누르는 글자, 고른 칩",
+  "chip": "고르지 않은 칩",
+  "row-note": "줄 오른쪽에 적는, 서비스에 든 것",
+  "shortcut": "바로가기 아래의 글자",
+  "legal": "첫 화면 맨 아래의 작은 글",
+  "article-text": "글 제목 아래의 설명",
+  "article-note": "글의 날짜와 읽은 사람 수",
+  "field": "결제 화면 가이드의 입력칸 글자"
+ },
+ "parts": {
+  "Top bar of the list of services": {
+   "title": "전체 서비스 목록의 상단 바",
+   "use": "휴대폰에서 맨 위에 머뭅니다. 왼쪽에 로고, 오른쪽에 검색, 설정, 목록을 닫는 기호가 있습니다. 첫 화면에서는 로고 옆에 둥근 회색 검색칸이 오고, 그 뒤로 송금 기호와 메뉴가 이어집니다.",
+   "on": "panel-ground"
+  },
+  "Bar at the foot of the home page": {
+   "title": "첫 화면의 아래쪽 바",
+   "use": "기호와 작은 글자로 된 다섯 자리가 흰 바에 놓입니다. 바는 위쪽 모서리가 둥글고 위로 옅은 그림자가 집니다. 지금 연 자리는 기호를 채우고 글자를 굵게 씁니다.",
+   "on": "panel-ground"
+  },
+  "Shortcut of the home page": {
+   "title": "첫 화면의 바로가기",
+   "use": "모서리가 아주 둥근 타일과 작은 회색 글자입니다. 휴대폰 첫 화면의 맨 위에 두 줄로 놓입니다. 대부분은 흰 타일에 작은 그림이고, 몇은 로고의 밝은 초록으로 채웁니다. 옆으로 넘겨 봅니다.",
+   "on": "panel-ground"
+  },
+  "Button that opens the app": {
+   "title": "앱을 여는 버튼",
+   "use": "첫 화면의 첫 흰 판 오른쪽에 있습니다. 검고 둥근 버튼에 네이버페이 기호와 밝은 초록 글자를 놓습니다. 휴대폰에서 눌린 상태와 키보드로 고른 상태를 읽었을 때 달라지는 것은 없었습니다.",
+   "on": "canvas"
+  },
+  "Card within a panel": {
+   "title": "판 안의 카드",
+   "use": "첫 화면의 둘째 판에서 옆으로 넘겨 보는 카드입니다. 작은 그림과 굵은 제목, 회색 글 두 줄, 화살표가 붙은 초록 글자가 있습니다. 얇은 테두리와 옅은 그림자로 흰 판과 구별합니다.",
+   "on": "canvas"
+  },
+  "Button under a list of articles": {
+   "title": "글 목록 아래의 버튼",
+   "use": "기둥 너비를 다 쓰는 옅은 회색 버튼이고, 가운데에 글자와 얇은 화살표가 있습니다. 휴대폰에서 눌린 상태는 평소와 같았고, 키보드로 고르면 브라우저가 기본으로 그리는 고리가 둘립니다.",
+   "on": "canvas"
+  },
+  "Folded row of the list of services": {
+   "title": "전체 서비스 목록의 접힌 줄",
+   "use": "휴대폰 전체 서비스 목록의 묶음 하나입니다. 왼쪽에 묶음 이름을 굵게, 오른쪽에 그 안의 서비스 두세 개를 회색으로 적고, 화살표로 펼칩니다. 줄 사이에는 얇은 선이 있습니다.",
+   "on": "canvas"
+  },
+  "Chips of Money Story": {
+   "title": "머니스토리의 칩",
+   "use": "휴대폰 머니스토리에서 글의 주제를 고르는 줄이고, 옆으로 넘겨 봅니다. 고른 칩은 검정에 가까운 바탕에 굵은 흰 글자, 나머지는 옅은 회색에 회색 글자입니다.",
+   "on": "canvas"
+  },
+  "Article of Money Story": {
+   "title": "머니스토리의 글",
+   "use": "휴대폰 머니스토리 순위의 첫 글입니다. 왼쪽에 기울어진 숫자로 순위를 적고, 어두운 라벨을 단 넓은 그림, 두 줄짜리 굵은 제목, 회색 글 두 줄, 연재 이름과 날짜와 읽은 사람 수를 적는 작은 줄이 이어집니다. 둘째 글부터는 그림이 오른쪽의 작은 네모로 바뀝니다.",
+   "on": "canvas"
+  },
+  "Field at rest, from the guide": {
+   "title": "가이드의 입력칸, 평소",
+   "use": "개발자센터의 디자인 가이드가 결제 화면용으로 보여 주는 입력칸입니다. 흰 칸에 얇은 회색 테두리를 두르고, 무엇을 적을지 옅은 회색으로 알려 줍니다.",
+   "on": "canvas"
+  },
+  "Field while typing, from the guide": {
+   "title": "가이드의 입력칸, 입력 중",
+   "use": "같은 칸에 글자를 적는 동안의 모습입니다. 테두리가 굵어지고 검정에 가까워지며, 적은 글자도 같은 색입니다. 오른쪽의 회색 기호는 적은 것을 지웁니다. 골라 놓고 아직 비어 있을 때도 테두리는 같고 파란 커서가 깜박이는 자리에 섭니다.",
+   "on": "canvas"
+  },
+  "Field with an error, from the guide": {
+   "title": "가이드의 입력칸, 잘못 적었을 때",
+   "use": "잘못 적었을 때의 같은 칸입니다. 테두리가 입력할 때만큼 굵은 빨간색이 되고, 적은 글자는 그대로 검정에 가깝습니다. 가이드는 칸 아래에 빨간 글 한 줄을 붙입니다.",
+   "on": "canvas"
+  }
+ },
+ "slots": {
+  "card title": "카드 제목",
+  "card text": "카드 글",
+  "words to tap": "누르는 글자",
+  "label": "라벨",
+  "headline": "글 제목",
+  "first lines": "글의 첫머리",
+  "readers": "읽은 사람 수",
+  "place in the ranking": "1",
+  "name of the series": "연재 이름",
+  "what to type": "적을 내용",
+  "number typed": "010000",
+  "wrong number typed": "123"
+ },
+ "samples": {
+  "Card within a panel": {
+   "card title": [
+    {
+     "en": "This month at a glance",
+     "ko": "이번 달 한눈에"
+    }
+   ],
+   "card text": [
+    {
+     "en": "See on one page what came in and what went out",
+     "ko": "들어온 것과 나간 것을 한 화면에서 모아 볼 수 있어요."
+    }
+   ],
+   "words to tap": [
+    {
+     "en": "Open the summary",
+     "ko": "이번 달 보기"
+    }
+   ]
+  },
+  "Article of Money Story": {
+   "label": [
+    {
+     "en": "Pick",
+     "ko": "추천"
+    }
+   ],
+   "headline": [
+    {
+     "en": "Keeping a household book for the first time, one line a day",
+     "ko": "하루 한 줄씩, 처음 써 보는 가계부를 오래 이어 가는 법"
+    }
+   ],
+   "first lines": [
+    {
+     "en": "Where to begin when the notebook is still empty, and how to go on after a week without a line.",
+     "ko": "빈 공책을 앞에 두고 무엇부터 적으면 좋을지, 한 주를 걸러도 다시 이어 쓰는 방법을 적었습니다."
+    }
+   ],
+   "name of the series": [
+    {
+     "en": "A beginner’s notes",
+     "ko": "첫걸음 노트"
+    }
+   ]
+  },
+  "Field at rest, from the guide": {
+   "what to type": [
+    {
+     "en": "Mobile number without dashes",
+     "ko": "휴대폰 번호를 숫자만 입력"
+    }
+   ]
+  }
+ },
+ "ours": {
+  "Bar at the foot of the home page": {
+   "1": {
+    "icon": "folder"
+   },
+   "2": {
+    "icon": "coins"
+   },
+   "3": {
+    "icon": "receipt-text"
+   },
+   "4": {
+    "icon": "chart-spline"
+   },
+   "5": {
+    "icon": "building-2"
+   }
+  },
+  "Shortcut of the home page": {
+   "1": {
+    "icon": "coins"
+   }
+  },
+  "Card within a panel": {
+   "1": {
+    "icon": "piggy-bank"
+   }
+  },
+  "Article of Money Story": {
+   "1": {
+    "picture": "paper-desk"
+   },
+   "3": {
+    "icon": "notebook-pen"
+   }
+  }
+ }
+}
