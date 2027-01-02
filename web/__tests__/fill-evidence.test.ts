@@ -12,7 +12,7 @@ import * as compiler from "../../scripts/fill/compile.mjs";
 import * as fetching from "../../scripts/fill/fetch.mjs";
 import { landingChanges, readFile_ } from "../../scripts/fill/file.mjs";
 import { insideOf, toLines } from "../../scripts/fill/inside.mjs";
-import { hashOf, lookOf, pagesOf, screensOf, write8 } from "../../scripts/fill/look.mjs";
+import { partWas, hashOf, lookOf, pagesOf, screensOf, write8 } from "../../scripts/fill/look.mjs";
 import * as official from "../../scripts/fill/official.mjs";
 import { elementsOf, findParts, paintPage, pictureOf, plateOf, readPictures, readTexts, STYLES, treeOf } from "../../scripts/fill/page-read.mjs";
 import { publishedOf } from "../../scripts/fill/published.mjs";
@@ -612,6 +612,8 @@ describe("what a reader of the sheet has to know", () => {
     const FILE = "https://made-up.example/logo.svg", part = { ...card(1, 200, 100, 12, "Go"), tree: { ...card(1, 200, 100, 12, "Go").tree, children: [{ box: [12, 60, 60, 20], z: 3, picture: "drawing", ink: "#111111", shape: [12, 60, 60, 20], src: FILE }, text([12, 12, 40, 21], "Go")] } }; folder({ parts: [part], page: { loaded: ["Pretendard 200"], surfaces: [] } });
     const c = compile({ parts: [{ ...reading.parts[0], marks: { 1: { logo: "wordmark" } } }] }); expect(c.wrong).toEqual([]); expect(c.logos).toEqual([{ part: "Made-up card", kind: "wordmark", size: [60, 20], page: expect.objectContaining({ url, viewport: "phone" }), src: FILE }]); expect(c.heavy).toEqual(["made-up-card, 16px asks for 600 of Pretendard, and form has loaded 200: the letters one sees are 200"]);
     const { screens } = screensOf(home), broken = { ...card(2, 300, 80, 4, "No"), tree: { box: [0, 0, 300, 80], z: 1, fill: "#eeeeee", children: [{ z: 2, fill: "#123456" }] } }; screens[0].d.parts.push(broken); const look = lookOf(screens) as Any; folder(); expect(look.parts).toHaveLength(1); expect(look.unread).toEqual([expect.stringMatching(/^form\/2, card, 300 × 80px: /)]);
+    // Read again, the others are found where they stand; the one nobody could read is lost, and stops nothing.
+    const was = { form: Object.fromEntries(screens[0].d.parts.map((p: Any) => [p.id, partWas(p)])) }; expect(was.form[2]).toBeNull(); const carried = (carry as Any).carryOver({ reading: { parts: [{ name: "one", at: "form/1" }, { name: "two", at: "form/2" }] }, old: look, was, now: look, screens }); expect(carried.reading.parts.map((p: Any) => p.at)).toEqual(["form/1", "lost: form/2"]); expect(carried.lost).toEqual(["part two (form/2)"]);
   });
   it("is what the cards of the front page would take from the file now", async () => {
     const { fm } = sourceOf("line") as Any, now = structuredClone(fm), name = "a-page-title"; expect(await landingChanges("line", fm, now)).toEqual([]); const at = Object.keys(fm.verification_v2.claims).find((k) => k.startsWith("tokens.typography."))!;
