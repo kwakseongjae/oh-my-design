@@ -93,7 +93,7 @@ const light = (color) => { const m = /^#(..)(..)(..)$/.exec(color ?? "") ?? /^rg
 
 const CUTS = { thin: 100, extralight: 200, ultralight: 200, light: 300, medium: 500, semibold: 600, demibold: 600, bold: 700, extrabold: 800, ultrabold: 800, black: 900, heavy: 900 };
 /** A face that a company files as a family of its own for each weight, "NEXON Gothic Bold", stands on its page at 400 and is seen bold. Whoever has to draw it in another face draws that weight; where the face itself is there, nothing is made bolder than it is. `filedAs`: the face of the file, where the page has put another in its place. */
-const cutIn = (step) => { const [first] = (asWords(step.filedAs ?? step.fontFamily) ?? "").split(","), [, word] = /[ -]((?:extra|ultra|semi|demi)?[ -]?[a-z]+)["']?\s*$/i.exec(first) ?? [], weight = CUTS[word?.toLowerCase().replace(/[ -]/g, "")]; return parseFloat(step.fontWeight) === 400 && weight ? { weight, whole: true } : {}; };
+const cutIn = (step) => { const [first] = (asWords(step.filedAs ?? step.fontFamily) ?? "").split(","), name = first.replace(/["'\s]+$/, ""), /* "Gothic Extra Bold", or in one word, "GothicOTFBold" */ words = [/[ -]((?:extra|ultra|semi|demi)?[ -]?[a-z]+)$/i, /[A-Za-z\d]((?:Extra|Ultra|Semi|Demi)?(?:Thin|Light|Medium|Bold|Black|Heavy))$/].map((way) => CUTS[way.exec(name)?.[1].toLowerCase().replace(/[ -]/g, "")]), weight = words[0] ?? words[1]; return parseFloat(step.fontWeight) === 400 && weight ? { weight, whole: true } : {}; };
 /**
  * inside: the list as it stands in the file. look: { brand, part, colors, typography, face, ko, logo, slots, samples, ours }, as draw.ts says.
  * kept: { icons, stock }. Returns { html, width, height, without }, or null when the list has no size. `without`: every
