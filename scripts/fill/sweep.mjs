@@ -24,22 +24,13 @@ import { dirname, join, resolve } from "node:path";
 import { beforeOpening, launchBrowser, openUrl, phoneAgent, Refused, REFUSED_EXIT } from "../../web/scripts/lib/open-browser.mjs";
 import { WEB } from "./page-model.mjs";
 import { mostSeen, sketchAll } from "./icons.mjs";
-import { elementsOf, faceOf, findFixed, findNamed, findParts, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, treeOf } from "./page-read.mjs";
+import { moveTo, picture } from "./shots.mjs";
+import { elementsOf, faceOf, findFixed, findNamed, findParts, leftOut, lineage, mainControls, onPlate, paintPage, plateOf, readLayout, readPictures, readSurfaces, readTexts, saying, staysInPlace, STYLES, TAKES_IN, treeOf } from "./page-read.mjs";
 
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
 const LONGEST = 12000, SCALE = 2;
 
 const snapshot = (session) => session.send("DOMSnapshot.captureSnapshot", { computedStyles: STYLES, includePaintOrder: true });
-/** To a place on the page at once: a page may ask for smooth scrolling, and would still be on its way when it is photographed. Says where it stands, and where it should. */
-const moveTo = async (page, y) => { await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y); await page.waitForTimeout(120); return page.evaluate((y) => ({ at: scrollY, due: Math.min(y, Math.max(0, document.documentElement.scrollHeight - innerHeight)) }), y); };
-/** The window's picture, or the whole page put together from windows: a window made taller lays some pages out anew. One that does not show the whole page is no picture of it: every cut would show another place. */
-export async function picture(page, width, height, fold) {
-  const shot = () => page.screenshot({ animations: "allow", scale: "device" }); if (height <= fold) return shot();
-  const pieces = []; for (let y = 0; y < height; y += fold) { const { at, due } = await moveTo(page, y); if (Math.abs(at - due) > 2) throw new Error(`the page does not go where it is sent: ${due}px asked, it stands at ${Math.round(at)}px`); pieces.push({ input: await shot(), top: Math.round(at * SCALE), left: 0 }); }
-  await moveTo(page, 0);
-  const most = Math.max(...pieces.map((p) => p.top)) + fold * SCALE; if (most < (height - 2) * SCALE) throw new Error(`the page was ${height}px tall when it was read and is ${Math.round(most / SCALE)}px in the picture`);
-  return sharp(await sharp({ create: { width: width * SCALE, height: most, channels: 3, background: "#fff" } }).composite(pieces).png({ compressionLevel: 1 }).toBuffer()).extract({ left: 0, top: 0, width: width * SCALE, height: Math.min(most, height * SCALE) }).png({ compressionLevel: 1 }).toBuffer();
-}
 /** Nothing moves between the data and the picture: timers stop, films and animations stand. */
 const stand = (page) => page.evaluate(() => { const last = setTimeout(() => {}); for (let i = 0; i <= last; i++) { clearTimeout(i); clearInterval(i); } window.requestAnimationFrame = () => 0; addEventListener("scroll", (e) => e.stopImmediatePropagation(), true); for (const v of document.querySelectorAll("video")) v.pause(); }).then(() => page.waitForTimeout(700)).then(() => page.evaluate(() => { for (const a of document.getAnimations()) a.pause(); }));
 const cut = (image, [x, y, w, h], max) => { const left = Math.max(0, Math.round(x * SCALE)), top = Math.max(0, Math.round(y * SCALE)); return sharp(image).extract({ left, top, width: Math.max(1, Math.min(max.w * SCALE - left, Math.round(w * SCALE))), height: Math.max(1, Math.min(max.h * SCALE - top, Math.round(h * SCALE))) }); };
@@ -83,7 +74,7 @@ export async function statesOf(session, page, { button, field, more = /** @type 
       const read = (e, p) => { const s = getComputedStyle(e, p); return p && (s.content === "none" || s.content === "normal") ? {} : Object.fromEntries(keys.map((k) => [k, s.getPropertyValue(k)])); }, o = { itself: read(this), before: read(this, "::before"), after: read(this, "::after") };
       const label = [...this.querySelectorAll("*")].find((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())); if (label) o.label = read(label);
       for (let e = this.parentElement, i = 1; e && e !== document.body && i <= 4; e = e.parentElement, i++) o["around " + i] = read(e); return o; }` })).result.value;
-    const rest = await look(), seen = (a, b) => Object.entries(b).flatMap(([on, now]) => Object.entries(now).filter(([k, v]) => a[on]?.[k] !== v && !(k === "color" && on.startsWith("around")) && !(/^outline-(?:color|width|offset)$/.test(k) && now["outline-style"] === "none") && !(/^border-(top|bottom)-color$/.test(k) && now[k.replace("color", "width")] === "0px")).map(([k, v]) => ({ on, what: k, from: a[on]?.[k], to: v }))).filter((d) => d.from !== undefined || !/^(?:none|0px|1|rgba\(0, 0, 0, 0\))$/.test(d.to) && /background|shadow|border/.test(d.what));
+    const rest = await look(), /* a ring that comes up is told whole, also what of it was set before: its colour is often that of the letters */ seen = (a, b) => Object.entries(b).flatMap(([on, now]) => Object.entries(now).filter(([k, v]) => (a[on]?.[k] !== v || (/^outline-/.test(k) && a[on]?.["outline-style"] !== now["outline-style"])) && !(k === "color" && on.startsWith("around")) && !(/^outline-(?:color|width|offset)$/.test(k) && now["outline-style"] === "none") && !(/^border-(top|bottom)-color$/.test(k) && now[k.replace("color", "width")] === "0px")).map(([k, v]) => ({ on, what: k, from: a[on]?.[k], to: v, /* a layer that comes in is in a colour it had before */ ...(k === "opacity" && /^(?:before|after)$/.test(on) && !/, 0\)$/.test(now["background-color"]) ? { of: now["background-color"] } : {}) }))).filter((d) => d.from !== undefined || !/^(?:none|0px|1|rgba\(0, 0, 0, 0\))$/.test(d.to) && /background|shadow|border/.test(d.what));
     const states = {}; for (const [name, classes] of [...(phone ? [] : [["hover", ["hover"]]]), ["pressed", phone ? ["active"] : ["hover", "active"]], ["focus", ["focus", "focus-visible"]]]) {
       if (name === "focus" && what === "field") await session.send("DOM.focus", { backendNodeId: el.node }).catch(() => {}); else await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: classes });
       await page.waitForTimeout(450); states[name] = seen(rest, await look());
@@ -137,6 +128,24 @@ const addressIn = ({ strings, documents: [{ layout, textBoxes: { layoutIndex } }
 /** How far down one gets: where something on a phone page is wider than the window, the browser counts a taller window than it shows, and the last rows are never on a picture. */
 export const reach = (page, fold) => page.evaluate((fold) => document.documentElement.scrollHeight - Math.max(0, innerHeight - fold), fold);
 
+/**
+ * A layout snapshot does not reach into a field. What it says, in which colour and where its lines stand is written on it: the lines as
+ * the browser has laid them out, never a height reckoned from the size of the letters. A field whose lines cannot be measured says nothing.
+ */
+export async function wordsInFields(page, session) {
+  await page.evaluate(() => { for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const p = getComputedStyle(e, e.value ? undefined : "::placeholder"); if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color })); } });
+  const { root } = await session.send("DOM.getDocument", { depth: -1, pierce: true }), fields = [], under = (n) => [...(n.children ?? []), ...(n.shadowRoots ?? []), ...(n.contentDocument ? [n.contentDocument] : [])], lettersOf = (n) => (n.nodeType === 3 ? [n] : under(n).flatMap(lettersOf));
+  (function find(n) { const at = (n.attributes ?? []).findIndex((v, i) => !(i % 2) && v === "data-omd-field"); if (at >= 0) fields.push({ n, said: JSON.parse(n.attributes[at + 1]) }); else under(n).forEach(find); })(root);
+  const boxesOf = (n) => session.send("DOM.getContentQuads", { backendNodeId: n.backendNodeId }).then(({ quads }) => quads.map((q) => { const x = q.filter((_, i) => !(i % 2)), y = q.filter((_, i) => i % 2); return [Math.min(...x), Math.min(...y), Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)]; }), () => /* not laid out */ []);
+  for (const { n, said } of fields) {
+    const [field] = await boxesOf(n), lines = [];
+    for (const letters of lettersOf(n)) for (const b of field ? await boxesOf(letters) : []) { const on = lines.find((l) => Math.abs(l[1] - b[1]) < 2); if (!on) lines.push(b); else { const x = Math.min(on[0], b[0]); on.splice(0, 4, x, on[1], Math.max(on[0] + on[2], b[0] + b[2]) - x, on[3]); } }
+    if (!lines.length) { await session.send("DOM.removeAttribute", { nodeId: n.nodeId, name: "data-omd-field" }); continue; }
+    /* which words stand on which of several lines nobody says: they are shared out by how wide the lines are */ const wide = lines.reduce((sum, l) => sum + l[2], 0), words = [...said.words]; let to = 0;
+    await session.send("DOM.setAttributeValue", { nodeId: n.nodeId, name: "data-omd-field", value: JSON.stringify({ ...said, lines: lines.map((l, i) => { const from = to; to = i === lines.length - 1 ? words.length : Math.round(from + (words.length * l[2]) / wide); return { b: [l[0] - field[0], l[1] - field[1], l[2], l[3]], words: words.slice(from, to).join("") }; }) }) });
+  }
+}
+
 /** `parts`: on a page that documents a system, the classes to cut out; the page around them is not read as design. `press`: the button that opens them. */
 export async function sweep(browser, { url, viewport = "phone", kind = "product", locale = "ko-KR", parts: named, press, controls = [] }, out) {
   if (press && (kind !== "design-system" || !named?.length)) throw new Error("only on a page of kind design-system is a button pressed, and for the parts it names");
@@ -151,8 +160,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
     const session = await context.newCDPSession(page);
     mkdirSync(join(out, "parts"), { recursive: true });
     await coverAddresses(page);
-    // A layout snapshot does not reach into a field: its words and their colour are written on it.
-    await page.evaluate(() => { const pen = document.createElement("canvas").getContext("2d"); for (const e of document.querySelectorAll("input,textarea")) { const words = e.value || e.placeholder; if (!words || /^(?:hidden|checkbox|radio|submit|button|image|file|range|color)$/.test(e.type)) continue; const s = getComputedStyle(e), p = e.value ? s : getComputedStyle(e, "::placeholder"); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if (+p.opacity < 0.05) continue; e.setAttribute("data-omd-field", JSON.stringify({ words: e.type === "password" && e.value ? "••••" : words, color: p.color, align: s.textAlign, size: parseFloat(s.fontSize), w: pen.measureText(words).width })); } });
+    await wordsInFields(page, session);
     // Where the visitor is said to be comes from this machine's line, not from the design: it is written over before anything is kept.
     await page.evaluate(() => { const place = /[가-힣]{1,6}(?:특별자치시|특별시|광역시|시|군|구)\s+[가-힣0-9]{1,8}(?:동|읍|면|리|구|가)(?![가-힣])/g, walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.data.length < 60 && place.test(n.data)) n.data = n.data.replace(place, "○○시 ○○동"); else if (/^\s*[가-힣]{2,5}\s*$/.test(n.data) && /^[^가-힣]*-?\d+(?:\.\d+)?\s*°/.test((n.parentElement?.parentElement?.textContent ?? "").trim().replace(/^[가-힣\s]*(?:온도|기온)\s*/, "")) && (n.parentElement.parentElement.textContent.trim().length < 24)) n.data = "○○"; });
     const vars = await page.evaluate(() => { const o = {}; for (const [k, v] of document.documentElement.computedStyleMap()) if (k.startsWith("--")) o[k] = String(v[0]).trim(); return o; });
@@ -170,7 +178,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
 
     const parts = [];
     for (const [image, list, max] of [[view, named ? findNamed(met.filter(staysInPlace), named) : findFixed(met), { w: width, h: fold }], [whole, named ? findNamed(els, named) : findParts(els, size), { w: width, h: height }]]) for (const { kind, el, n, f, stands, varies, all } of list) {
-      const tree = treeOf(el, f, ["panel", "card", "tile", "hero"].includes(kind) ? els : null); if (!tree) continue;
+      const tree = treeOf(el, f, TAKES_IN.includes(kind) ? els : null); if (!tree) continue;
       // The colour a photo gives at a glance; a sign keeps its own ink.
       const over = []; (function letters(n) { for (const r of n.text?.runs ?? []) over.push([r[0] + f[0], r[1] + f[1], r[2], r[3]]); n.children?.forEach(letters); })(tree);
       const onPage = (plate) => plate && { ...plate, box: [plate.box[0] + f[0], plate.box[1] + f[1], plate.box[2], plate.box[3]] }, toned = async (node) => { if (node.at) { const b = node.at; delete node.at; if (node.picture === "icon" || (node.picture === "drawing" && b[2] * b[3] < 16000)) { /* its own letters are no ink of it */ const s = await sign(image, b, max, (node.text?.runs ?? []).map((r) => [r[0] + f[0], r[1] + f[1], r[2], r[3]]), onPage(plateOf(node, tree))); if (s) { const here = ([x, y, ...size]) => [b[0] - f[0] + x, b[1] - f[1] + y, ...size].map((n) => Math.round(n * 10) / 10); node.ink = s.ink; node.shape = here(s.shape); if (s.disc && node.picture === "icon" && !node.fill && !node.line && !node.gradient) node.disc = { box: here(s.disc.box), fill: s.disc.fill, radius: Math.round(s.disc.radius * 10) / 10 }; } } else if (node.picture) { const flat = b[2] > 40 && b[3] > 40 ? await tones(image, b, max, 0.6) : null, s = flat && (await sign(image, b, max, over)); if (s && s.shape[2] * s.shape[3] < b[2] * b[3] * 0.95) { node.ground = flat; node.shape = [b[0] - f[0] + s.shape[0], b[1] - f[1] + s.shape[1], s.shape[2], s.shape[3]].map((n) => Math.round(n * 10) / 10); node.tone = await tone(image, [b[0] + s.shape[0], b[1] + s.shape[1], s.shape[2], s.shape[3]], max); } else node.tone = await tone(image, b, max); } } for (const c of node.children ?? []) await toned(c); }; await toned(tree);
@@ -185,7 +193,7 @@ export async function sweep(browser, { url, viewport = "phone", kind = "product"
       url: page.url(), status: answer?.status() ?? null, shotAt, ...(await page.evaluate(() => ({ userAgent: navigator.userAgent }))), asked: url, ...(press ? { press } : {}), viewport, kind, /* of faces: none is left out (page-read.mjs) */ stacks: "whole", read: new Date().toISOString(), seconds: 0, page: { ...size, ...(tall > height ? { tall } : {}), ground: painted.ground, bare: Math.round(painted.bare * 1000) / 1000, title: await page.title().catch(() => "") }, loaded: [...new Set(loaded)],
       surfaces: readSurfaces(els).slice(0, 60), texts: readTexts(els).slice(0, 60),
       pictures: { share: Math.round(pictures.reduce((n, p) => n + p.share, 0) * 1000) / 1000, kinds: Object.fromEntries(Object.entries(Object.groupBy(pictures, (p) => p.kind)).map(([k, v]) => [k, v.length])), largest: big.slice(0, 24).map(({ el, ...p }) => ({ ...p, ratio: Math.round((p.w / p.h) * 100) / 100 })) },
-      layout: readLayout(els, size), states, vars, parts,
+      layout: readLayout(els, size), states, vars, parts, unclear: [...new Set([...leftOut(met), ...leftOut(els)])],
     };
     data.seconds = Math.round((Date.now() - started) / 1000);
     writeFileSync(join(out, "sweep.json"), JSON.stringify(data, null, 1) + "\n");
@@ -204,7 +212,7 @@ export async function visit(browser, home, plan, surface, read = sweep) {
   forget(home, surface.id); const out = join(home, "sweep", surface.id), d = await read(browser, { locale: plan.locale, ...surface }, out).catch((error) => ({ failed: String(error).slice(0, 300) })), why = d.refused ?? d.failed;
   if (why) { forget(home, surface.id); mkdirSync(out, { recursive: true }); writeFileSync(join(out, "sweep.json"), JSON.stringify({ asked: surface.url, viewport: surface.viewport ?? "phone", kind: surface.kind ?? "product", read: new Date().toISOString(), ...(d.refused ? { refused: why } : { failed: why }) }, null, 1) + "\n"); return { code: d.refused ? REFUSED_EXIT : 1, line: `${surface.id} ${d.refused ? "refused" : "failed"}: ${why}` }; }
   if (surface.kind !== "design-system") keep(home, plan, surface, d);
-  return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}` };
+  return { code: 0, line: `${surface.id} ${d.seconds}s, ${d.page.height}px, surfaces ${d.surfaces.length}, texts ${d.texts.length}, names ${Object.keys(d.vars).length}, parts ${d.parts.map((p) => `${p.id} ${p.kind}${p.n > 1 ? ` x${p.n}` : ""}`).join(", ")}${d.unclear?.length ? `; left out, nobody can say how much of it is seen: ${d.unclear.join("; ")}` : ""}` };
 }
 
 if (process.argv[1]?.endsWith("fill/sweep.mjs")) {

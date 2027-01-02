@@ -17,7 +17,7 @@ import { markFor } from "../../scripts/fill/marks.mjs";
 import { agreement, partsOf, plainColour } from "../../scripts/fill/published.mjs";
 import { elementsOf, findParts, STYLES } from "../../scripts/fill/page-read.mjs";
 import { refusalIn } from "../scripts/lib/robots.mjs";
-import { picture } from "../../scripts/fill/sweep.mjs";
+import { picture } from "../../scripts/fill/shots.mjs";
 import { toCover } from "../../scripts/fill/veil.mjs";
 import { fromText, koreanOf, prepare, recordOf, sourceOf, textOf } from "../../scripts/fill/write.mjs";
 import { renderReference } from "../../scripts/design-md-v3/writer.mjs";

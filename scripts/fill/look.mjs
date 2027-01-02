@@ -15,6 +15,7 @@ import { join, resolve } from "node:path";
 import { launchBrowser } from "../../web/scripts/lib/open-browser.mjs";
 import { marksOf } from "../../web/src/lib/parts/list.mjs";
 import { insideOf } from "./inside.mjs";
+import { sheet } from "./shots.mjs";
 import { drawMarks } from "./marks.mjs";
 import { WEB } from "./page-model.mjs";
 import { sourceOf, wordless } from "./write.mjs";
@@ -61,32 +62,35 @@ function stepsOf(screens) {
 const HOLDS = ["panel", "header", "search", "footer", "navigation", "tabs", "hero", "dialog", "stays in place"], RANK = ["header", "search", "navigation", "tabs", "hero", "panel", "card", "field", "button", "row", "tile", "shortcut", "stays in place", "chip or tab", "icon button", "footer", "item", "dialog"];
 /** The parts a reader is asked about: none that only stands inside another, none that is plain words, one of each dress. Those the plan names on a page of documentation come first, and `named` says how many they are. */
 function partsOf(screens) {
-  const kept = [], asked = new Set(screens.flatMap((s) => s.parts ?? []));
+  const unread = [], insides = new Map(), kept = [], asked = new Set(screens.flatMap((s) => s.parts ?? []));
   for (const { id, d } of screens) {
     const holds = (q, p) => q !== p && !q.fixed === !p.fixed && q.w * q.h > p.w * p.h * 1.02 && p.x >= q.x - 2 && p.y >= q.y - 2 && p.x + p.w <= q.x + q.w + 2 && p.y + p.h <= q.y + q.h + 2;
+    for (const p of d.parts) insides.set(p, readable(p, (why) => unread.push(`${id}/${p.id}, ${p.kind}, ${Math.round(p.w)} × ${Math.round(p.h)}px: ${why}`)));
     for (const p of d.parts) {
-      const inside = insideOf(p), painted = inside.fill || inside.line || inside.shadow || inside.gradient, small = ["chip or tab", "item", "shortcut", "icon button"].includes(p.kind);
+      const inside = insides.get(p); if (!inside) continue; const painted = inside.fill || inside.line || inside.shadow || inside.gradient, small = ["chip or tab", "item", "shortcut", "icon button"].includes(p.kind);
       if ((!inside.children?.length && p.kind !== "tile") || !JSON.stringify(inside).match(/"kind":"(?:text|icon|picture)"/) || (small && !painted && p.kind !== "shortcut")) continue;
-      if (["icon button", "chip or tab", "tile", "panel", "navigation", "search", "tabs", "field"].includes(p.kind) && d.parts.some((q) => HOLDS.includes(q.kind) && q.h < 800 && holds(q, p))) continue;
+      if (["icon button", "chip or tab", "tile", "panel", "navigation", "search", "tabs", "field"].includes(p.kind) && d.parts.some((q) => /* one nobody could read shows nothing of what it holds */ insides.get(q) && HOLDS.includes(q.kind) && q.h < 800 && holds(q, p))) continue;
       const dress = ["button", "field", "chip or tab", "row", "icon button"].includes(p.kind) ? [p.kind === "field", inside.fill, inside.line, inside.corner, Math.round(p.h / 3)].join("|") : null, twin = dress && kept.find((k) => k.dress === dress); if (twin) { twin.also.push(`${id}/${p.id}`); twin.n += p.n; continue; }
       kept.push({ at: `${id}/${p.id}`, screen: id, id: p.id, kind: p.kind, n: p.n, w: p.w, h: p.h, dress, also: [], inside, stands: p.stands });
     }
   }
   const room = { header: 3, search: 2, navigation: 2, tabs: 2, hero: 2, panel: 9, card: 6, field: 2, button: 5, row: 2, tile: 1, shortcut: 1, "stays in place": 3, "chip or tab": 3, "icon button": 2, footer: 2 }, had = {};
   const rank = (p) => (asked.has(p.kind) ? -1 : RANK.includes(p.kind) ? RANK.indexOf(p.kind) : RANK.length);
-  const list = kept.sort((a, b) => rank(a) - rank(b) || b.n * b.w * b.h - a.n * a.w * a.h).filter((p) => (had[p.kind] = (had[p.kind] ?? 0) + 1) <= (room[p.kind] ?? 2)), named = list.filter((p) => asked.has(p.kind)).length; if (!named) return { list, named };
+  const list = kept.sort((a, b) => rank(a) - rank(b) || b.n * b.w * b.h - a.n * a.w * a.h).filter((p) => (had[p.kind] = (had[p.kind] ?? 0) + 1) <= (room[p.kind] ?? 2)), named = list.filter((p) => asked.has(p.kind)).length; if (!named) return { list, named, unread };
   // Beside the named ones there are few places: the first of each kind has one before the second of any.
-  const own = list.slice(named), nth = new Map(own.map((p, i) => [p, own.slice(0, i).filter((q) => q.kind === p.kind).length])), stay = new Set([...own].sort((a, b) => nth.get(a) - nth.get(b)).slice(0, Math.max(MANY - named, OWN))); return { list: [...list.slice(0, named), ...own.filter((p) => stay.has(p))], named };
+  const own = list.slice(named), nth = new Map(own.map((p, i) => [p, own.slice(0, i).filter((q) => q.kind === p.kind).length])), stay = new Set([...own].sort((a, b) => nth.get(a) - nth.get(b)).slice(0, Math.max(MANY - named, OWN))); return { list: [...list.slice(0, named), ...own.filter((p) => stay.has(p))], named, unread };
 }
+/** The inside of a part, or null where this reader cannot make it out: then the others are read all the same, and that one is told. */
+function readable(part, tell = () => {}) { try { return insideOf(part); } catch (error) { tell(error.message); return null; } }
 /** What tells a part from its neighbours when the page is read again. The words and marks of a reading are numbered: another count of them is another part. */
-export const partWas = (p) => { const inside = insideOf(p); return { kind: p.kind, w: p.w, h: p.h, y: p.y, fill: p.tree.fill, line: p.tree.line, open: slotsOf(inside).length, marks: marksOf(inside).length }; };
+export const partWas = (p) => { const inside = readable(p); return inside && { kind: p.kind, w: p.w, h: p.h, y: p.y, fill: p.tree.fill, line: p.tree.line, open: slotsOf(inside).length, marks: marksOf(inside).length }; };
 const texts = (n) => [...(n.kind === "text" ? [n] : []), ...(n.children ?? []).flatMap(texts), ...(n.over ?? []).flatMap(texts)];
 export const slotsOf = (inside) => texts(inside).filter((t) => t.slot && !["price", "rate", "number", "date", "length", "address"].includes(t.slot));
 
 export function lookOf(screens) {
-  const seen = lived(screens), colours = coloursOf(seen).slice(0, 26).map((c, i) => ({ ...c, at: `c${i + 1}` })), steps = stepsOf(seen).filter((s) => s.share > 0.002).slice(0, 24).map((s, i) => ({ ...s, at: `t${i + 1}` })), { list, named } = partsOf(screens), /* however many are named, the product's own have some places */ least = named && named + OWN, parts = list.slice(0, Math.max(MANY, least)).map((p, i) => ({ p: `p${i + 1}`, ...p }));
+  const seen = lived(screens), colours = coloursOf(seen).slice(0, 26).map((c, i) => ({ ...c, at: `c${i + 1}` })), steps = stepsOf(seen).filter((s) => s.share > 0.002).slice(0, 24).map((s, i) => ({ ...s, at: `t${i + 1}` })), { list, named, unread } = partsOf(screens), /* however many are named, the product's own have some places */ least = named && named + OWN, parts = list.slice(0, Math.max(MANY, least)).map((p, i) => ({ p: `p${i + 1}`, ...p }));
   const names = new Map(); for (const { d } of screens) for (const [k, v] of Object.entries(d.vars)) { const m = /^#([0-9a-f]{3,8})$/i.exec(v.trim()); const hex = m && (m[1].length === 3 ? "#" + [...m[1]].map((x) => x + x).join("") : v.trim()).toLowerCase(); if (hex) { const had = names.get(hex); if (!had || k.length < had.length) names.set(hex, k); } }
-  return { colours: colours.map((c) => ({ ...c, name: names.get(c.value) })), steps, parts, least };
+  return { colours: colours.map((c) => ({ ...c, name: names.get(c.value) })), steps, parts, least, unread };
 }
 
 /** `silent`: components of the brand's file, when it has one, that need a few words in the reading. */
@@ -115,8 +119,8 @@ if (process.argv[1]?.endsWith("fill/look.mjs")) {
   const browser = await launchBrowser(), page = await browser.newPage({ viewport: { width: 1500, height: 1100 }, deviceScaleFactor: 1 }), half = Math.ceil(parts.length / 2);
   for (const [i, list] of [parts.slice(0, half), parts.slice(half)].entries()) {
     const cell = (p) => { const k = Math.min(1, 460 / p.w, 420 / p.h); return `<figure><b>${p.p}</b><img src="data:image/png;base64,${readFileSync(join(home, "sweep", p.screen, "parts", `${p.id}.png`)).toString("base64")}" style="width:${p.w * k}px"></figure>`; };
-    await page.setContent(`<style>body{margin:12px;background:#dfe3ea;font:700 20px sans-serif;columns:3;column-gap:12px}figure{margin:0 0 14px;break-inside:avoid}b{display:block;color:#c00}img{display:block}</style>${list.map(cell).join("")}`); await page.waitForTimeout(200); await page.screenshot({ path: join(to, `parts-${i + 1}.jpg`), type: "jpeg", quality: 80, fullPage: true });
+    await page.setContent(`<style>body{margin:12px;background:#dfe3ea;font:700 20px sans-serif;columns:3;column-gap:12px}figure{margin:0 0 14px;break-inside:avoid}b{display:block;color:#c00}img{display:block}</style>${list.map(cell).join("")}`); await page.waitForTimeout(200); await sheet(page, join(to, `parts-${i + 1}.jpg`), { type: "jpeg", quality: 80 });
   }
   await browser.close(); const marks = await drawMarks(parts.map((p) => ({ label: p.p, png: join(home, "sweep", p.screen, "parts", `${p.id}.png`), w: p.w, inside: p.inside })), join(to, "marks"));
-  console.log(`${plan.id}: look.md ${Buffer.byteLength(out)} bytes, colours ${cut.c}, steps ${cut.t}, parts ${parts.length} of ${screens.reduce((n, s) => n + s.d.parts.length, 0)}, ${marks.length} sheets of marks`);
+  console.log(`${plan.id}: look.md ${Buffer.byteLength(out)} bytes, colours ${cut.c}, steps ${cut.t}, parts ${parts.length} of ${screens.reduce((n, s) => n + s.d.parts.length, 0)}, ${marks.length} sheets of marks`); for (const u of look.unread) console.log(`${plan.id}: this part could not be read and is left out: ${u}`);
 }
